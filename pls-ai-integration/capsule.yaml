@@ -1,0 +1,261 @@
+apiVersion: capsule.dev/v0.1
+kind: Capsule
+name: pls-ai-integration
+version: 0.1.0
+type: subsystem
+purpose:
+  summary: 'Provides AI capabilities for document classification, embedding, and chat
+    interactions within the document management system.
+
+    '
+  owns:
+  - src/paperless_ai/
+  - 'src/paperless_ai/ai_classifier.py: Logic for AI-driven document classification,
+    including prompt building and response parsing.'
+  - 'src/paperless_ai/base_model.py: Pydantic schema for document classification output.'
+  - 'src/paperless_ai/chat.py: Logic for AI-driven chat interactions with documents,
+    including context retrieval and streaming responses.'
+  - 'src/paperless_ai/client.py: Client for interacting with various LLM backends
+    (Ollama, OpenAI-like) and executing queries/chats.'
+  - 'src/paperless_ai/embedding.py: Logic for generating document embeddings and managing
+    embedding models, including dimension inference.'
+  - 'src/paperless_ai/indexing.py: Core logic for building, updating, and querying
+    the LLM vector index (FAISS), including task queuing.'
+  - 'src/paperless_ai/matching.py: Utility functions for fuzzy matching AI-extracted
+    entity names to existing database objects.'
+  - The DocumentClassifierSchema pydantic model.
+  - The AIClient class and its LLM interaction methods.
+  does_not_own:
+  - 'django.contrib.auth.models.User: Django''s built-in user model.'
+  - 'documents.models.*: Document, Note, Correspondent, DocumentType, StoragePath,
+    Tag, PaperlessTask models.'
+  - 'paperless.config.AIConfig: Configuration settings for AI features.'
+  - 'paperless.models.LLMBackend, LLMEmbeddingBackend: Enums for LLM and embedding
+    backends.'
+  - 'paperless.network.validate_outbound_http_url: Utility for validating network
+    requests.'
+  - 'documents.permissions.get_objects_for_user_owner_aware: Permission utility.'
+  - 'documents.tasks.llmindex_index: Celery task for LLM index updates.'
+  - 'django.conf.settings: Django''s global settings object.'
+  - 'llama_index.*: External library for LLM integration and indexing.'
+  - 'faiss: External library for vector similarity search.'
+  - 'pydantic: External library for data validation.'
+interfaces:
+  provides:
+  - kind: http_api
+    name: /api/ai/classify/<document_id>
+    description: Provides AI-driven classification for a specific document, extracting
+      metadata like title, tags, and dates. (Implied API endpoint wrapping `get_ai_document_classification`)
+  - kind: http_api
+    name: /api/ai/chat/<document_id>
+    description: Enables real-time, streaming chat interaction with the content of
+      specified documents. (Implied API endpoint wrapping `stream_chat_with_documents`)
+  - kind: library
+    name: paperless_ai.ai_classifier.get_ai_document_classification
+    description: Function to get AI-generated classification data for a given document.
+  - kind: library
+    name: paperless_ai.chat.stream_chat_with_documents
+    description: Function to stream AI-generated chat responses based on a query and
+      document context.
+  - kind: library
+    name: paperless_ai.indexing.queue_llm_index_update_if_needed
+    description: Function to queue an asynchronous task for updating the LLM index
+      if needed.
+  - kind: library
+    name: paperless_ai.indexing.update_llm_index
+    description: Function to perform a full or partial update of the LLM document
+      index.
+  - kind: library
+    name: paperless_ai.indexing.query_similar_documents
+    description: Function to find documents similar to a given document using the
+      LLM index.
+  - kind: library
+    name: paperless_ai.matching.*
+    description: Functions for fuzzy matching AI-extracted names to existing database
+      objects (tags, correspondents, document types, storage paths).
+  - kind: env
+    name: PAPERLESS_LLM_BACKEND
+    description: Specifies the LLM provider to use (e.g., 'ollama', 'openai-like').
+  - kind: env
+    name: PAPERLESS_LLM_MODEL
+    description: Specifies the specific LLM model to use (e.g., 'llama3.1', 'gpt-3.5-turbo').
+  - kind: env
+    name: PAPERLESS_LLM_ENDPOINT
+    description: URL for the LLM API endpoint.
+  - kind: env
+    name: PAPERLESS_LLM_API_KEY
+    description: API key for authenticating with OpenAI-like LLM services.
+  - kind: env
+    name: PAPERLESS_LLM_ALLOW_INTERNAL_ENDPOINTS
+    description: Boolean flag to allow LLM endpoints to access internal network addresses.
+  - kind: env
+    name: PAPERLESS_LLM_EMBEDDING_BACKEND
+    description: Specifies the embedding model provider to use (e.g., 'huggingface',
+      'openai-like').
+  - kind: env
+    name: PAPERLESS_LLM_EMBEDDING_MODEL
+    description: Specifies the specific embedding model to use.
+  - kind: env
+    name: PAPERLESS_LLM_INDEX_DIR
+    description: Path to the directory where the LLM vector index files are stored.
+  requires:
+  - kind: model
+    name: User
+    from_capsule: pls-application-platform
+    description: Django's built-in User model for permission checks and context in
+      AI features.
+  - kind: model
+    name: Document
+    from_capsule: pls-document-management
+    description: Core document model, providing content and metadata for AI processing,
+      classification, and indexing.
+  - kind: model
+    name: Note
+    from_capsule: pls-document-management
+    description: Note model, used to include document notes in the LLM index context.
+  - kind: model
+    name: Correspondent
+    from_capsule: pls-document-management
+    description: Model for document correspondents, used in AI classification and
+      matching.
+  - kind: model
+    name: DocumentType
+    from_capsule: pls-document-management
+    description: Model for document types, used in AI classification and matching.
+  - kind: model
+    name: StoragePath
+    from_capsule: pls-document-management
+    description: Model for document storage paths, used in AI classification and matching.
+  - kind: model
+    name: Tag
+    from_capsule: pls-document-management
+    description: Model for document tags, used in AI classification and matching.
+  - kind: model
+    name: PaperlessTask
+    from_capsule: pls-document-management
+    description: Model for managing and tracking background tasks, specifically for
+      LLM index updates.
+  - kind: library
+    name: paperless.config.AIConfig
+    from_capsule: pls-application-platform
+    description: Configuration object providing settings for LLM and embedding backends,
+      models, endpoints, and API keys.
+  - kind: library
+    name: paperless.models.LLMBackend
+    from_capsule: pls-application-platform
+    description: Enum defining supported LLM backend types.
+  - kind: library
+    name: paperless.models.LLMEmbeddingBackend
+    from_capsule: pls-application-platform
+    description: Enum defining supported LLM embedding backend types.
+  - kind: library
+    name: paperless.network.validate_outbound_http_url
+    from_capsule: pls-application-platform
+    description: Utility function to validate outbound HTTP URLs, ensuring security
+      and preventing SSRF.
+  - kind: library
+    name: documents.permissions.get_objects_for_user_owner_aware
+    from_capsule: pls-document-management
+    description: Permission helper to filter querysets based on user permissions and
+      document ownership.
+  - kind: task
+    name: documents.tasks.llmindex_index
+    from_capsule: pls-document-management
+    description: Celery task responsible for initiating LLM index updates.
+  - kind: setting
+    name: django.conf.settings.LLM_INDEX_DIR
+    from_capsule: pls-application-platform
+    description: Django setting specifying the base directory for storing LLM index
+      files.
+  - kind: library
+    name: llama_index
+    description: External library providing core LLM integration, indexing, and data
+      abstraction functionalities.
+  - kind: library
+    name: faiss
+    description: External library for efficient similarity search and dense vector
+      clustering, used for the vector store.
+  - kind: library
+    name: pydantic
+    description: External library for data validation and settings management, used
+      for defining LLM output schemas.
+dependencies:
+  capsules:
+  - name: pls-application-platform
+    version: '>=0.1.0'
+  - name: pls-document-management
+    version: '>=0.1.0'
+agent:
+  summary_for_ai: 'This capsule integrates AI capabilities into the document management
+    system. It provides functionalities for AI-driven document classification (extracting
+    metadata like title, tags, and dates, with optional RAG), conversational chat
+    interactions with document content, and management of a vector store index (FAISS)
+    for document embeddings. It handles LLM and embedding model configuration, index
+    updates, and fuzzy matching of AI-extracted entities to existing database objects.
+    It relies on external LLM and embedding providers (Ollama, OpenAI-like, HuggingFace)
+    and integrates deeply with `pls-document-management` for document data and `pls-application-platform`
+    for core settings and utilities.
+
+    '
+  avoid:
+  - Do not directly modify Django's built-in `User` model or `documents.models.*`
+    models; interact through provided APIs and ORM.
+  - Do not bypass `documents.permissions.get_objects_for_user_owner_aware` when accessing
+    document-related objects based on user input, to ensure proper access control.
+  - Do not hardcode sensitive LLM API keys; always retrieve them from Django settings
+    or environment variables.
+  - Do not allow arbitrary internal network access for LLM endpoints without explicit
+    configuration via `PAPERLESS_LLM_ALLOW_INTERNAL_ENDPOINTS`.
+  - Avoid changing the `DocumentClassifierSchema` without ensuring compatibility with
+    the configured LLM's function calling capabilities and downstream parsing logic.
+verification:
+  invariants:
+  - The LLM index (stored in `PAPERLESS_LLM_INDEX_DIR`) must always be consistent
+    with the configured `PAPERLESS_LLM_EMBEDDING_MODEL` and its embedding dimension.
+    A change in the embedding model requires a full index rebuild.
+  - All outbound HTTP requests made by the `AIClient` to LLM endpoints must be validated
+    by `paperless.network.validate_outbound_http_url` to prevent security vulnerabilities.
+  - Document classification and chat features must consistently respect user permissions
+    and document ownership, as enforced by `documents.permissions`.
+  - The `DocumentClassifierSchema` must accurately reflect the expected output structure
+    from the LLM for document classification tasks to ensure correct parsing and application
+    of results.
+x-reuse:
+  notes: 'To reuse this capsule, a consumer would need to:
+
+    1.  **Configure Environment Variables**: Set `PAPERLESS_LLM_BACKEND`, `PAPERLESS_LLM_MODEL`,
+    `PAPERLESS_LLM_ENDPOINT`, `PAPERLESS_LLM_API_KEY`, `PAPERLESS_LLM_ALLOW_INTERNAL_ENDPOINTS`,
+    `PAPERLESS_LLM_EMBEDDING_BACKEND`, `PAPERLESS_LLM_EMBEDDING_MODEL`, and `PAPERLESS_LLM_INDEX_DIR`.
+
+    2.  **Replace Django Models**: The capsule heavily relies on `documents.models.Document`,
+    `Note`, `Correspondent`, `DocumentType`, `StoragePath`, `Tag`, `PaperlessTask`,
+    and `django.contrib.auth.models.User`. These would need to be replaced with equivalent
+    models from the consuming application.
+
+    3.  **Integrate with a Task Queue**: The `queue_llm_index_update_if_needed` function
+    directly references `documents.tasks.llmindex_index`. This task definition and
+    its integration with a Celery-like task queue would need to be adapted.
+
+    4.  **Adapt Permission System**: The use of `documents.permissions.get_objects_for_user_owner_aware`
+    would require adapting to the consuming application''s permission and ownership
+    management system.
+
+    5.  **Provide `paperless.config.AIConfig`**: The capsule reads its AI configuration
+    from `paperless.config.AIConfig`. An equivalent configuration class providing
+    the same attributes (`llm_backend`, `llm_model`, `llm_endpoint`, `llm_api_key`,
+    `llm_allow_internal_endpoints`, `llm_embedding_backend`, `llm_embedding_model`)
+    would be needed.
+
+    6.  **Provide `paperless.network.validate_outbound_http_url`**: An equivalent
+    network validation utility would be required.
+
+    7.  **LlamaIndex and FAISS Integration**: The capsule directly uses `llama_index`
+    and `faiss` for vector storage and indexing. These dependencies would need to
+    be installed and potentially configured for the new environment.
+
+    8.  **Pydantic**: The `DocumentClassifierSchema` uses `pydantic`. This dependency
+    would need to be installed.
+
+    '
+x-reconstruct:
+  install: install.json

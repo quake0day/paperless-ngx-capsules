@@ -1,0 +1,192 @@
+apiVersion: capsule.dev/v0.1
+kind: Capsule
+name: pls-dev-environment
+version: 0.1.0
+type: template
+purpose:
+  summary: 'Provides a consistent VSCode DevContainer setup for local development,
+    including necessary tools and service configurations.
+
+    '
+  owns:
+  - .devcontainer/
+  - .devcontainer/devcontainer.json
+  - .devcontainer/docker-compose.devcontainer.sqlite-tika.yml
+  - .devcontainer/Dockerfile
+  - .devcontainer/README.md
+  - .devcontainer/vscode/
+  - .devcontainer/vscode/launch.json
+  - .devcontainer/vscode/settings.json
+  - .devcontainer/vscode/tasks.json
+  does_not_own:
+  - The core Paperless-ngx application code (e.g., 'src', 'src-ui')
+  - Docker images for Redis, Gotenberg, Tika, or Node.js
+  - The 'uv' binary (sourced from ghcr.io/astral-sh/uv)
+  - The 'jbig2enc' package (downloaded from GitHub releases)
+interfaces:
+  provides:
+  - kind: env
+    name: UV_CACHE_DIR
+    description: Specifies the cache directory for uv package manager within the dev
+      container.
+  - kind: env
+    name: PYTHONDONTWRITEBYTECODE
+    description: Prevents Python from writing .pyc files within the dev container.
+  - kind: env
+    name: PYTHONUNBUFFERED
+    description: Forces stdout and stderr streams to be unbuffered within the dev
+      container.
+  - kind: env
+    name: PYTHONWARNINGS
+    description: Configures Python warning filters, specifically ignoring a Whitenoise
+      warning within the dev container.
+  - kind: env
+    name: PNGX_CONTAINERIZED
+    description: Flag indicating the application is running within a containerized
+      environment.
+  - kind: env
+    name: UV_LINK_MODE
+    description: Configures uv package manager to copy rather than hardlink packages
+      within the dev container.
+  - kind: cli
+    name: VSCode DevContainer setup
+    description: Provides a pre-configured VSCode DevContainer environment for Paperless-ngx
+      development, including necessary tools, services, and VSCode configurations.
+  - kind: cli
+    name: VSCode Debug Configurations
+    description: Provides VSCode launch configurations for debugging the Angular frontend,
+      Django backend server, and document consumer service.
+  - kind: cli
+    name: VSCode Tasks
+    description: Provides VSCode tasks for starting services (Celery, Frontend Angular,
+      Backend Server, Consumer Service) and performing maintenance operations (migrations,
+      superuser creation, virtual environment management).
+  requires:
+  - kind: service
+    name: Redis
+    description: Message broker for Celery, provided by a Redis Docker image within
+      the dev environment.
+  - kind: service
+    name: Gotenberg
+    description: Document conversion service for Office documents and .eml files,
+      provided by a Gotenberg Docker image within the dev environment.
+  - kind: service
+    name: Tika
+    description: Content analysis toolkit for document parsing, provided by an Apache
+      Tika Docker image within the dev environment.
+  - kind: library
+    name: uv
+    description: Python package manager and installer, used for dependency management
+      and running commands within the dev container.
+  - kind: library
+    name: prek
+    description: Pre-commit hook manager, used for enforcing code quality standards
+      within the dev container and optionally on the host.
+  - kind: cli
+    name: pnpm
+    description: Package manager for frontend dependencies (Angular), used for serving
+      the frontend.
+  - kind: cli
+    name: manage.py
+    from_capsule: pls-application-platform
+    description: Django management command for running the backend server, consumer,
+      migrations, and superuser creation.
+  - kind: cli
+    name: celery
+    from_capsule: pls-application-platform
+    description: Celery worker command for processing background tasks.
+  - kind: filesystem
+    name: /usr/src/paperless/paperless-ngx
+    from_capsule: pls-application-platform
+    description: The main application source code and project root, mounted into the
+      container for development.
+  - kind: filesystem
+    name: /usr/src/paperless/paperless-ngx/src-ui
+    from_capsule: pls-frontend-app
+    description: The Angular frontend source code, mounted into the container for
+      development.
+  - kind: filesystem
+    name: /usr/src/paperless/paperless-ngx/src/documents/static/frontend
+    from_capsule: pls-frontend-app
+    description: Static frontend files, expected to exist within the container after
+      compilation.
+  - kind: filesystem
+    name: ./data
+    from_capsule: pls-document-management
+    description: Docker volume for storing application data (e.g., SQLite database).
+  - kind: filesystem
+    name: ./media
+    from_capsule: pls-document-management
+    description: Docker volume for storing media files processed by the application.
+  - kind: filesystem
+    name: ./consume
+    from_capsule: pls-document-management
+    description: Docker volume for consuming documents into the system.
+  - kind: filesystem
+    name: ./redisdata
+    description: Docker volume for persisting Redis data.
+  - kind: library
+    name: Python
+    from_capsule: pls-application-platform
+    description: The Python interpreter and its ecosystem required for the backend
+      application.
+  - kind: library
+    name: Node.js
+    from_capsule: pls-frontend-app
+    description: The Node.js runtime and pnpm ecosystem required for the frontend
+      application.
+dependencies:
+  capsules:
+  - name: pls-application-platform
+    version: '>=0.1.0'
+  - name: pls-frontend-app
+    version: '>=0.1.0'
+  - name: pls-document-management
+    version: '>=0.1.0'
+agent:
+  summary_for_ai: 'This capsule defines a VSCode DevContainer setup for Paperless-ngx.
+    It configures a Docker-based development environment including Redis, Gotenberg,
+    and Tika services. It provides VSCode extensions, settings, debug configurations
+    for Angular frontend, Django backend, and document consumer, and tasks for starting
+    services and performing maintenance (migrations, superuser creation, virtual environment
+    management). It builds a custom Docker image with necessary development tools
+    and mounts the application''s source code and data volumes.
+
+    '
+  avoid:
+  - Do not modify the core application logic or frontend code directly within this
+    capsule; it is designed for hosting development, not implementing features.
+  - Do not hardcode sensitive credentials directly in the Docker Compose or Dockerfile.
+  - Do not rely on host-specific paths outside of the defined volume mounts.
+verification:
+  invariants:
+  - The VSCode DevContainer must always provide a consistent and reproducible development
+    environment.
+  - The 'paperless-development' service must always be able to build and run the Paperless-ngx
+    application.
+  - Essential services (Redis, Gotenberg, Tika) must be available and correctly configured
+    for the 'paperless-development' service.
+  - The 'uv' and 'prek' tools must be installed and functional within the container.
+  - The 'workspaceFolder' must always be '/usr/src/paperless/paperless-ngx'.
+x-reuse:
+  notes: 'To reuse this capsule, a consumer would need to change several hardcoded
+    values and paths. Specific items include: the ''dockerComposeFile'' name (''docker-compose.devcontainer.sqlite-tika.yml''),
+    the ''service'' name (''paperless-development''), the ''workspaceFolder'' path
+    (''/usr/src/paperless/paperless-ngx''), ''forwardPorts'' (4200, 8000), and the
+    ''containerEnv.UV_CACHE_DIR'' path (''/usr/src/paperless/paperless-ngx/.uv-cache'').
+    All Docker image names (e.g., ''docker.io/library/redis:7'', ''docker.io/gotenberg/gotenberg:8.17'',
+    ''docker.io/apache/tika:latest'') and the base image (''docker.io/node:24-trixie-slim'')
+    are specific. Volume mounts (e.g., ''..:/usr/src/paperless/paperless-ngx:delegated'',
+    ''./data:/usr/src/paperless/paperless-ngx/data'') are tied to the Paperless-ngx
+    project structure. Environment variables like ''PAPERLESS_REDIS'', ''PAPERLESS_TIKA_ENABLED'',
+    ''PAPERLESS_TIKA_GOTENBERG_ENDPOINT'', ''PAPERLESS_TIKA_ENDPOINT'', ''PAPERLESS_STATICDIR'',
+    ''PAPERLESS_DEBUG'' are specific to Paperless-ngx configuration. VSCode extensions,
+    launch configurations (e.g., ''Chrome: Debug Angular Frontend'', ''Debug: Backend
+    Server (manage.py runserver)'') and tasks (e.g., ''Start: Celery Worker'', ''Start:
+    Frontend Angular'', ''Maintenance: manage.py migrate'') are tailored to Paperless-ngx
+    services and command structures. The ''JBIG2ENC_VERSION'' download URL is also
+    specific to Paperless-ngx''s builder project.
+
+    '
+x-reconstruct:
+  install: install.json

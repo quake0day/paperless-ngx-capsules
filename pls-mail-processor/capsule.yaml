@@ -1,0 +1,219 @@
+apiVersion: capsule.dev/v0.1
+kind: Capsule
+name: pls-mail-processor
+version: 0.1.0
+type: subsystem
+purpose:
+  summary: 'Handles fetching, parsing, and processing of documents received via email,
+    including mail rule management and OAuth integration.
+
+    '
+  owns:
+  - src/paperless_mail/
+  - src/paperless_mail/models.py (MailAccount, MailRule, ProcessedMail models)
+  - src/paperless_mail/admin.py (MailAccountAdminForm, MailAccountAdmin, MailRuleAdmin)
+  - src/paperless_mail/mail.py (core mail fetching and processing logic, BaseMailAction
+    and subclasses)
+  - src/paperless_mail/tasks.py (Celery tasks for mail processing, implied by mail_fetcher.py)
+  - src/paperless_mail/management/commands/mail_fetcher.py (CLI command)
+  - src/paperless_mail/oauth.py (PaperlessMailOAuth2Manager for OAuth integration)
+  - src/paperless_mail/filters.py (ProcessedMailFilterSet)
+  - src/paperless_mail/preprocessor.py (MailMessageDecryptor, MailMessagePreprocessor,
+    implied by mail.py)
+  does_not_own:
+  - src/paperless_mail/__init__.py
+  - src/paperless_mail/management/__init__.py
+  - src/paperless_mail/management/commands/__init__.py
+  - src/paperless_mail/migrations/
+interfaces:
+  provides:
+  - kind: cli
+    name: mail_fetcher
+    description: A Django management command to manually trigger fetching and processing
+      of all mail accounts.
+  - kind: library
+    name: MailAccount
+    description: Django model for managing email account configurations, including
+      IMAP and OAuth settings.
+  - kind: library
+    name: MailRule
+    description: Django model for defining rules to filter, process, and assign metadata
+      to emails and their attachments.
+  - kind: library
+    name: ProcessedMail
+    description: Django model for logging the status and outcome of processed emails.
+  - kind: event
+    name: process_mail_accounts
+    description: Celery task for asynchronously fetching and processing emails based
+      on defined mail rules.
+  - kind: http_api
+    name: api/oauth/callback/
+    description: OAuth callback endpoint for handling authorization responses from
+      Google and Microsoft for mail account integration.
+  requires:
+  - kind: library
+    name: django
+    from_capsule: pls-application-platform
+    description: Core Django framework features, including models, admin, settings,
+      and ORM.
+  - kind: library
+    name: celery
+    from_capsule: pls-application-platform
+    description: Asynchronous task queue for scheduling and executing mail processing.
+  - kind: library
+    name: imap_tools
+    description: External library for interacting with IMAP servers to fetch mail.
+  - kind: library
+    name: httpx_oauth
+    description: External library for OAuth2 client implementations for Google and
+      Microsoft.
+  - kind: library
+    name: magic
+    description: External library for detecting file types (MIME types).
+  - kind: library
+    name: pathvalidate
+    description: External library for validating and sanitizing file paths.
+  - kind: library
+    name: django_filters
+    description: External library for creating filter sets for Django models in the
+      admin interface.
+  - kind: library
+    name: guardian
+    description: External library providing object-level permissions, used by GuardedModelAdmin.
+  - kind: model
+    name: Correspondent
+    from_capsule: pls-document-management
+    description: Document correspondent model for assigning to consumed documents.
+  - kind: model
+    name: DocumentType
+    from_capsule: pls-document-management
+    description: Document type model for assigning to consumed documents (implied
+      by MailRuleAdmin).
+  - kind: model
+    name: Tag
+    from_capsule: pls-document-management
+    description: Document tag model for assigning to consumed documents (implied by
+      MailRuleAdmin).
+  - kind: model
+    name: PaperlessTask
+    from_capsule: pls-document-management
+    description: Model for tracking asynchronous tasks, including document consumption.
+  - kind: utility
+    name: is_mime_type_supported
+    from_capsule: pls-document-management
+    description: Utility function to check if a MIME type is supported for document
+      parsing.
+  - kind: task
+    name: consume_file
+    from_capsule: pls-document-management
+    description: Celery task for processing and consuming a file into the document
+      management system.
+  - kind: utility
+    name: is_public_ip
+    from_capsule: pls-application-platform
+    description: Network utility to check if an IP address is public.
+  - kind: utility
+    name: resolve_hostname_ips
+    from_capsule: pls-application-platform
+    description: Network utility to resolve a hostname to its IP addresses.
+  - kind: model
+    name: User
+    from_capsule: pls-application-platform
+    description: The Django user model, referenced via settings.AUTH_USER_MODEL for
+      ownership.
+  - kind: settings
+    name: GMAIL_OAUTH_CLIENT_ID
+    from_capsule: pls-application-platform
+    description: Client ID for Gmail OAuth integration.
+  - kind: settings
+    name: GMAIL_OAUTH_CLIENT_SECRET
+    from_capsule: pls-application-platform
+    description: Client secret for Gmail OAuth integration.
+  - kind: settings
+    name: OUTLOOK_OAUTH_CLIENT_ID
+    from_capsule: pls-application-platform
+    description: Client ID for Outlook OAuth integration.
+  - kind: settings
+    name: OUTLOOK_OAUTH_CLIENT_SECRET
+    from_capsule: pls-application-platform
+    description: Client secret for Outlook OAuth integration.
+  - kind: settings
+    name: OAUTH_CALLBACK_BASE_URL
+    from_capsule: pls-application-platform
+    description: Base URL for OAuth callbacks, used to construct the full callback
+      URL.
+  - kind: settings
+    name: PAPERLESS_URL
+    from_capsule: pls-application-platform
+    description: The base URL of the Paperless-ngx application.
+  - kind: settings
+    name: BASE_URL
+    from_capsule: pls-application-platform
+    description: The base URL path for the application within the domain.
+  - kind: settings
+    name: DEBUG
+    from_capsule: pls-application-platform
+    description: Django debug setting, influencing OAuth redirect URLs.
+dependencies:
+  capsules:
+  - name: pls-application-platform
+    version: '>=0.1.0'
+  - name: pls-document-management
+    version: '>=0.1.0'
+  - name: pls-i18n
+    version: '>=0.1.0'
+agent:
+  summary_for_ai: 'This capsule is responsible for integrating with email services
+    (IMAP, Gmail/Outlook OAuth) to fetch documents. It applies user-defined rules
+    to filter emails, extract attachments, and determine how to process them. It handles
+    OAuth token management and delegates document consumption to the document management
+    system. An AI agent working on this capsule should focus on mail protocol interactions,
+    rule processing logic, and secure credential handling, ensuring robust and reliable
+    email-based document intake.
+
+    '
+  avoid:
+  - Do not directly manage document storage, OCR, or full-text search; delegate these
+    to pls-document-management.
+  - Do not implement core user authentication or permission logic; rely on Django's
+    built-in user model and guardian for object-level permissions.
+  - Do not modify the core IMAP or OAuth client libraries (imap_tools, httpx_oauth);
+    interact with them via their public APIs.
+  - Do not bypass the mail rule processing logic when assigning document metadata
+    or performing mail actions.
+verification:
+  invariants:
+  - Each MailAccount must have a unique name per owner (or globally if no owner).
+  - Each MailRule must have a unique name per owner (or globally if no owner).
+  - OAuth access tokens for mail accounts must be refreshed before their expiration
+    to maintain connectivity.
+  - Mail processing must strictly adhere to the order and conditions defined in MailRules.
+  - Sensitive credentials (passwords, refresh tokens) must be stored and handled securely.
+x-reuse:
+  notes: 'To reuse this capsule, a consumer would need to:
+
+    1. Rename the Django application name ''paperless_mail'' if integrating into a
+    different project structure.
+
+    2. Configure the following environment variables/settings for OAuth integration:
+    `GMAIL_OAUTH_CLIENT_ID`, `GMAIL_OAUTH_CLIENT_SECRET`, `OUTLOOK_OAUTH_CLIENT_ID`,
+    `OUTLOOK_OAUTH_CLIENT_SECRET`.
+
+    3. Adjust `OAUTH_CALLBACK_BASE_URL`, `PAPERLESS_URL`, and `BASE_URL` settings
+    to match the new application''s deployment environment.
+
+    4. Update the hardcoded debug OAuth redirect URL `http://localhost:4200/mail`
+    in `src/paperless_mail/oauth.py` if the frontend development server differs.
+
+    5. Ensure compatibility with the `pls-document-management` capsule''s models (`Correspondent`,
+    `DocumentType`, `Tag`, `PaperlessTask`) and tasks (`consume_file`), as well as
+    `pls-application-platform`''s network utilities (`is_public_ip`, `resolve_hostname_ips`)
+    and user model (`settings.AUTH_USER_MODEL`).
+
+    6. Adjust the hardcoded OAuth scopes (`https://mail.google.com/`, `offline_access`,
+    `https://outlook.office.com/IMAP.AccessAsUser.All`) if different permissions are
+    required.
+
+    '
+x-reconstruct:
+  install: install.json

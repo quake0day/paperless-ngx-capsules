@@ -1,0 +1,382 @@
+{
+  "$schema": "https://capsule-registry.pages.dev/schemas/install.v1.json",
+  "files": [
+    {
+      "from": "src/src-ui/.editorconfig",
+      "to": "src-ui/.editorconfig"
+    },
+    {
+      "from": "src/src-ui/.gitignore",
+      "to": "src-ui/.gitignore"
+    },
+    {
+      "from": "src/src-ui/.npmrc",
+      "to": "src-ui/.npmrc"
+    },
+    {
+      "from": "src/src-ui/__mocks__/pdfjs-dist.ts",
+      "to": "src-ui/__mocks__/pdfjs-dist.ts"
+    },
+    {
+      "from": "src/src-ui/angular.json",
+      "to": "src-ui/angular.json"
+    },
+    {
+      "from": "src/src-ui/e2e/admin/requests/api-settings.har",
+      "to": "src-ui/e2e/admin/requests/api-settings.har"
+    },
+    {
+      "from": "src/src-ui/e2e/admin/settings.spec.ts",
+      "to": "src-ui/e2e/admin/settings.spec.ts"
+    },
+    {
+      "from": "src/src-ui/e2e/dashboard/dashboard.spec.ts",
+      "to": "src-ui/e2e/dashboard/dashboard.spec.ts"
+    },
+    {
+      "from": "src/src-ui/e2e/dashboard/requests/api-dashboard1.har",
+      "to": "src-ui/e2e/dashboard/requests/api-dashboard1.har"
+    },
+    {
+      "from": "src/src-ui/e2e/dashboard/requests/api-dashboard2.har",
+      "to": "src-ui/e2e/dashboard/requests/api-dashboard2.har"
+    },
+    {
+      "from": "src/src-ui/e2e/dashboard/requests/api-dashboard3.har",
+      "to": "src-ui/e2e/dashboard/requests/api-dashboard3.har"
+    },
+    {
+      "from": "src/src-ui/e2e/dashboard/requests/api-dashboard4.har",
+      "to": "src-ui/e2e/dashboard/requests/api-dashboard4.har"
+    },
+    {
+      "from": "src/src-ui/e2e/document-detail/document-detail.spec.ts",
+      "to": "src-ui/e2e/document-detail/document-detail.spec.ts"
+    },
+    {
+      "from": "src/src-ui/e2e/document-detail/requests/api-document-detail.har",
+      "to": "src-ui/e2e/document-detail/requests/api-document-detail.har"
+    },
+    {
+      "from": "src/src-ui/e2e/document-detail/requests/api-document-detail2.har",
+      "to": "src-ui/e2e/document-detail/requests/api-document-detail2.har"
+    },
+    {
+      "from": "src/src-ui/e2e/document-list/document-list.spec.ts",
+      "to": "src-ui/e2e/document-list/document-list.spec.ts"
+    },
+    {
+      "from": "src/src-ui/e2e/document-list/requests/api-document-list1.har",
+      "to": "src-ui/e2e/document-list/requests/api-document-list1.har"
+    },
+    {
+      "from": "src/src-ui/e2e/document-list/requests/api-document-list2.har",
+      "to": "src-ui/e2e/document-list/requests/api-document-list2.har"
+    },
+    {
+      "from": "src/src-ui/e2e/document-list/requests/api-document-list3.har",
+      "to": "src-ui/e2e/document-list/requests/api-document-list3.har"
+    },
+    {
+      "from": "src/src-ui/e2e/document-list/requests/api-document-list4.har",
+      "to": "src-ui/e2e/document-list/requests/api-document-list4.har"
+    },
+    {
+      "from": "src/src-ui/e2e/document-list/requests/api-document-list5.har",
+      "to": "src-ui/e2e/document-list/requests/api-document-list5.har"
+    },
+    {
+      "from": "src/src-ui/e2e/document-list/requests/api-document-list6.har",
+      "to": "src-ui/e2e/document-list/requests/api-document-list6.har"
+    },
+    {
+      "from": "src/src-ui/e2e/permissions/global-permissions.spec.ts",
+      "to": "src-ui/e2e/permissions/global-permissions.spec.ts"
+    },
+    {
+      "from": "src/src-ui/e2e/permissions/requests/api-global-permissions.har",
+      "to": "src-ui/e2e/permissions/requests/api-global-permissions.har"
+    },
+    {
+      "from": "src/src-ui/eslint.config.js",
+      "to": "src-ui/eslint.config.js"
+    },
+    {
+      "from": "src/src-ui/extra-webpack.config.ts",
+      "to": "src-ui/extra-webpack.config.ts"
+    },
+    {
+      "from": "src/src-ui/jest.config.js",
+      "to": "src-ui/jest.config.js"
+    },
+    {
+      "from": "src/src-ui/messages.xlf",
+      "to": "src-ui/messages.xlf"
+    },
+    {
+      "from": "src/src-ui/package.json",
+      "to": "src-ui/package.json"
+    },
+    {
+      "from": "src/src-ui/playwright.config.ts",
+      "to": "src-ui/playwright.config.ts"
+    },
+    {
+      "from": "src/src-ui/pnpm-lock.yaml",
+      "to": "src-ui/pnpm-lock.yaml"
+    },
+    {
+      "from": "src/src-ui/README.md",
+      "to": "src-ui/README.md"
+    },
+    {
+      "from": "src/src-ui/setup-jest.ts",
+      "to": "src-ui/setup-jest.ts"
+    },
+    {
+      "from": "src/src-ui/src/app/app-routing.module.ts",
+      "to": "src-ui/src/app/app-routing.module.ts"
+    },
+    {
+      "from": "src/src-ui/src/app/app.component.html",
+      "to": "src-ui/src/app/app.component.html"
+    },
+    {
+      "from": "src/src-ui/src/app/app.component.scss",
+      "to": "src-ui/src/app/app.component.scss"
+    },
+    {
+      "from": "src/src-ui/src/app/app.component.spec.ts",
+      "to": "src-ui/src/app/app.component.spec.ts"
+    },
+    {
+      "from": "src/src-ui/src/app/app.component.ts",
+      "to": "src-ui/src/app/app.component.ts"
+    },
+    {
+      "from": "src/src-ui/src/app/components/admin/config/config.component.html",
+      "to": "src-ui/src/app/components/admin/config/config.component.html"
+    },
+    {
+      "from": "src/src-ui/src/app/components/admin/config/config.component.scss",
+      "to": "src-ui/src/app/components/admin/config/config.component.scss"
+    },
+    {
+      "from": "src/src-ui/src/app/components/admin/config/config.component.spec.ts",
+      "to": "src-ui/src/app/components/admin/config/config.component.spec.ts"
+    },
+    {
+      "from": "src/src-ui/src/app/components/admin/config/config.component.ts",
+      "to": "src-ui/src/app/components/admin/config/config.component.ts"
+    },
+    {
+      "from": "src/src-ui/src/app/components/admin/logs/logs.component.html",
+      "to": "src-ui/src/app/components/admin/logs/logs.component.html"
+    },
+    {
+      "from": "src/src-ui/src/app/components/admin/logs/logs.component.scss",
+      "to": "src-ui/src/app/components/admin/logs/logs.component.scss"
+    },
+    {
+      "from": "src/src-ui/src/app/components/admin/logs/logs.component.spec.ts",
+      "to": "src-ui/src/app/components/admin/logs/logs.component.spec.ts"
+    },
+    {
+      "from": "src/src-ui/src/app/components/admin/logs/logs.component.ts",
+      "to": "src-ui/src/app/components/admin/logs/logs.component.ts"
+    },
+    {
+      "from": "src/src-ui/src/app/components/admin/settings/settings.component.html",
+      "to": "src-ui/src/app/components/admin/settings/settings.component.html"
+    },
+    {
+      "from": "src/src-ui/src/app/components/admin/settings/settings.component.scss",
+      "to": "src-ui/src/app/components/admin/settings/settings.component.scss"
+    },
+    {
+      "from": "src/src-ui/src/app/components/admin/settings/settings.component.spec.ts",
+      "to": "src-ui/src/app/components/admin/settings/settings.component.spec.ts"
+    },
+    {
+      "from": "src/src-ui/src/app/components/admin/settings/settings.component.ts",
+      "to": "src-ui/src/app/components/admin/settings/settings.component.ts"
+    },
+    {
+      "from": "src/src-ui/src/app/components/admin/tasks/tasks.component.html",
+      "to": "src-ui/src/app/components/admin/tasks/tasks.component.html"
+    },
+    {
+      "from": "src/src-ui/src/app/components/admin/tasks/tasks.component.scss",
+      "to": "src-ui/src/app/components/admin/tasks/tasks.component.scss"
+    },
+    {
+      "from": "src/src-ui/src/app/components/admin/tasks/tasks.component.spec.ts",
+      "to": "src-ui/src/app/components/admin/tasks/tasks.component.spec.ts"
+    },
+    {
+      "from": "src/src-ui/src/app/components/admin/tasks/tasks.component.ts",
+      "to": "src-ui/src/app/components/admin/tasks/tasks.component.ts"
+    },
+    {
+      "from": "src/src-ui/src/app/components/admin/trash/trash.component.html",
+      "to": "src-ui/src/app/components/admin/trash/trash.component.html"
+    },
+    {
+      "from": "src/src-ui/src/app/components/admin/trash/trash.component.scss",
+      "to": "src-ui/src/app/components/admin/trash/trash.component.scss"
+    },
+    {
+      "from": "src/src-ui/src/app/components/admin/trash/trash.component.spec.ts",
+      "to": "src-ui/src/app/components/admin/trash/trash.component.spec.ts"
+    },
+    {
+      "from": "src/src-ui/src/app/components/admin/trash/trash.component.ts",
+      "to": "src-ui/src/app/components/admin/trash/trash.component.ts"
+    },
+    {
+      "from": "src/src-ui/src/app/components/admin/users-groups/users-groups.component.html",
+      "to": "src-ui/src/app/components/admin/users-groups/users-groups.component.html"
+    },
+    {
+      "from": "src/src-ui/src/app/components/admin/users-groups/users-groups.component.scss",
+      "to": "src-ui/src/app/components/admin/users-groups/users-groups.component.scss"
+    },
+    {
+      "from": "src/src-ui/src/app/components/admin/users-groups/users-groups.component.spec.ts",
+      "to": "src-ui/src/app/components/admin/users-groups/users-groups.component.spec.ts"
+    },
+    {
+      "from": "src/src-ui/src/app/components/admin/users-groups/users-groups.component.ts",
+      "to": "src-ui/src/app/components/admin/users-groups/users-groups.component.ts"
+    },
+    {
+      "from": "src/src-ui/src/app/components/app-frame/app-frame.component.html",
+      "to": "src-ui/src/app/components/app-frame/app-frame.component.html"
+    },
+    {
+      "from": "src/src-ui/src/app/components/app-frame/app-frame.component.scss",
+      "to": "src-ui/src/app/components/app-frame/app-frame.component.scss"
+    },
+    {
+      "from": "src/src-ui/src/app/components/app-frame/app-frame.component.spec.ts",
+      "to": "src-ui/src/app/components/app-frame/app-frame.component.spec.ts"
+    },
+    {
+      "from": "src/src-ui/src/app/components/app-frame/app-frame.component.ts",
+      "to": "src-ui/src/app/components/app-frame/app-frame.component.ts"
+    },
+    {
+      "from": "src/src-ui/src/app/components/app-frame/global-search/global-search.component.html",
+      "to": "src-ui/src/app/components/app-frame/global-search/global-search.component.html"
+    },
+    {
+      "from": "src/src-ui/src/app/components/app-frame/global-search/global-search.component.scss",
+      "to": "src-ui/src/app/components/app-frame/global-search/global-search.component.scss"
+    },
+    {
+      "from": "src/src-ui/src/app/components/app-frame/global-search/global-search.component.spec.ts",
+      "to": "src-ui/src/app/components/app-frame/global-search/global-search.component.spec.ts"
+    },
+    {
+      "from": "src/src-ui/src/app/components/app-frame/global-search/global-search.component.ts",
+      "to": "src-ui/src/app/components/app-frame/global-search/global-search.component.ts"
+    },
+    {
+      "from": "src/src-ui/src/app/components/app-frame/toasts-dropdown/toasts-dropdown.component.html",
+      "to": "src-ui/src/app/components/app-frame/toasts-dropdown/toasts-dropdown.component.html"
+    },
+    {
+      "from": "src/src-ui/src/app/components/app-frame/toasts-dropdown/toasts-dropdown.component.scss",
+      "to": "src-ui/src/app/components/app-frame/toasts-dropdown/toasts-dropdown.component.scss"
+    },
+    {
+      "from": "src/src-ui/src/app/components/app-frame/toasts-dropdown/toasts-dropdown.component.spec.ts",
+      "to": "src-ui/src/app/components/app-frame/toasts-dropdown/toasts-dropdown.component.spec.ts"
+    },
+    {
+      "from": "src/src-ui/src/app/components/app-frame/toasts-dropdown/toasts-dropdown.component.ts",
+      "to": "src-ui/src/app/components/app-frame/toasts-dropdown/toasts-dropdown.component.ts"
+    },
+    {
+      "from": "src/src-ui/src/app/components/chat/chat/chat.component.html",
+      "to": "src-ui/src/app/components/chat/chat/chat.component.html"
+    },
+    {
+      "from": "src/src-ui/src/app/components/chat/chat/chat.component.scss",
+      "to": "src-ui/src/app/components/chat/chat/chat.component.scss"
+    },
+    {
+      "from": "src/src-ui/src/app/components/chat/chat/chat.component.spec.ts",
+      "to": "src-ui/src/app/components/chat/chat/chat.component.spec.ts"
+    },
+    {
+      "from": "src/src-ui/src/app/components/chat/chat/chat.component.ts",
+      "to": "src-ui/src/app/components/chat/chat/chat.component.ts"
+    },
+    {
+      "from": "src/src-ui/src/app/components/common/clearable-badge/clearable-badge.component.html",
+      "to": "src-ui/src/app/components/common/clearable-badge/clearable-badge.component.html"
+    },
+    {
+      "from": "src/src-ui/src/app/components/common/clearable-badge/clearable-badge.component.scss",
+      "to": "src-ui/src/app/components/common/clearable-badge/clearable-badge.component.scss"
+    },
+    {
+      "from": "src/src-ui/src/app/components/common/clearable-badge/clearable-badge.component.spec.ts",
+      "to": "src-ui/src/app/components/common/clearable-badge/clearable-badge.component.spec.ts"
+    },
+    {
+      "from": "src/src-ui/src/app/components/common/clearable-badge/clearable-badge.component.ts",
+      "to": "src-ui/src/app/components/common/clearable-badge/clearable-badge.component.ts"
+    },
+    {
+      "from": "src/src-ui/src/app/components/common/confirm-button/confirm-button.component.html",
+      "to": "src-ui/src/app/components/common/confirm-button/confirm-button.component.html"
+    },
+    {
+      "from": "src/src-ui/src/app/components/common/confirm-button/confirm-button.component.scss",
+      "to": "src-ui/src/app/components/common/confirm-button/confirm-button.component.scss"
+    },
+    {
+      "from": "src/src-ui/src/app/components/common/confirm-button/confirm-button.component.spec.ts",
+      "to": "src-ui/src/app/components/common/confirm-button/confirm-button.component.spec.ts"
+    },
+    {
+      "from": "src/src-ui/src/app/components/common/confirm-button/confirm-button.component.ts",
+      "to": "src-ui/src/app/components/common/confirm-button/confirm-button.component.ts"
+    },
+    {
+      "from": "src/src-ui/src/app/components/common/confirm-dialog/confirm-dialog.component.html",
+      "to": "src-ui/src/app/components/common/confirm-dialog/confirm-dialog.component.html"
+    },
+    {
+      "from": "src/src-ui/src/app/components/common/confirm-dialog/confirm-dialog.component.scss",
+      "to": "src-ui/src/app/components/common/confirm-dialog/confirm-dialog.component.scss"
+    },
+    {
+      "from": "src/src-ui/src/app/components/common/confirm-dialog/confirm-dialog.component.spec.ts",
+      "to": "src-ui/src/app/components/common/confirm-dialog/confirm-dialog.component.spec.ts"
+    },
+    {
+      "from": "src/src-ui/src/app/components/common/confirm-dialog/confirm-dialog.component.ts",
+      "to": "src-ui/src/app/components/common/confirm-dialog/confirm-dialog.component.ts"
+    },
+    {
+      "from": "src/src-ui/src/app/components/common/confirm-dialog/merge-confirm-dialog/merge-confirm-dialog.component.html",
+      "to": "src-ui/src/app/components/common/confirm-dialog/merge-confirm-dialog/merge-confirm-dialog.component.html"
+    },
+    {
+      "from": "src/src-ui/src/app/components/common/confirm-dialog/merge-confirm-dialog/merge-confirm-dialog.component.scss",
+      "to": "src-ui/src/app/components/common/confirm-dialog/merge-confirm-dialog/merge-confirm-dialog.component.scss"
+    },
+    {
+      "from": "src/src-ui/src/app/components/common/confirm-dialog/merge-confirm-dialog/merge-confirm-dialog.component.spec.ts",
+      "to": "src-ui/src/app/components/common/confirm-dialog/merge-confirm-dialog/merge-confirm-dialog.component.spec.ts"
+    },
+    {
+      "from": "src/src-ui/src/app/components/common/confirm-dialog/merge-confirm-dialog/merge-confirm-dialog.component.ts",
+      "to": "src-ui/src/app/components/common/confirm-dialog/merge-confirm-dialog/merge-confirm-dialog.component.ts"
+    }
+  ],
+  "env_required": []
+}

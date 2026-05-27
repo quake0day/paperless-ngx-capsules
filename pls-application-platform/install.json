@@ -1,0 +1,534 @@
+{
+  "$schema": "https://capsule-registry.pages.dev/schemas/install.v1.json",
+  "files": [
+    {
+      "from": "src/src/manage.py",
+      "to": "src/manage.py"
+    },
+    {
+      "from": "src/src/paperless/__init__.py",
+      "to": "src/paperless/__init__.py"
+    },
+    {
+      "from": "src/src/paperless/adapter.py",
+      "to": "src/paperless/adapter.py"
+    },
+    {
+      "from": "src/src/paperless/admin.py",
+      "to": "src/paperless/admin.py"
+    },
+    {
+      "from": "src/src/paperless/apps.py",
+      "to": "src/paperless/apps.py"
+    },
+    {
+      "from": "src/src/paperless/asgi.py",
+      "to": "src/paperless/asgi.py"
+    },
+    {
+      "from": "src/src/paperless/auth.py",
+      "to": "src/paperless/auth.py"
+    },
+    {
+      "from": "src/src/paperless/celery.py",
+      "to": "src/paperless/celery.py"
+    },
+    {
+      "from": "src/src/paperless/checks.py",
+      "to": "src/paperless/checks.py"
+    },
+    {
+      "from": "src/src/paperless/config.py",
+      "to": "src/paperless/config.py"
+    },
+    {
+      "from": "src/src/paperless/consumers.py",
+      "to": "src/paperless/consumers.py"
+    },
+    {
+      "from": "src/src/paperless/db_cache.py",
+      "to": "src/paperless/db_cache.py"
+    },
+    {
+      "from": "src/src/paperless/filters.py",
+      "to": "src/paperless/filters.py"
+    },
+    {
+      "from": "src/src/paperless/logging.py",
+      "to": "src/paperless/logging.py"
+    },
+    {
+      "from": "src/src/paperless/middleware.py",
+      "to": "src/paperless/middleware.py"
+    },
+    {
+      "from": "src/src/paperless/migrations/0001_initial.py",
+      "to": "src/paperless/migrations/0001_initial.py"
+    },
+    {
+      "from": "src/src/paperless/migrations/0002_applicationconfiguration_app_logo_and_more.py",
+      "to": "src/paperless/migrations/0002_applicationconfiguration_app_logo_and_more.py"
+    },
+    {
+      "from": "src/src/paperless/migrations/0003_alter_applicationconfiguration_max_image_pixels.py",
+      "to": "src/paperless/migrations/0003_alter_applicationconfiguration_max_image_pixels.py"
+    },
+    {
+      "from": "src/src/paperless/migrations/0004_applicationconfiguration_barcode_asn_prefix_and_more.py",
+      "to": "src/paperless/migrations/0004_applicationconfiguration_barcode_asn_prefix_and_more.py"
+    },
+    {
+      "from": "src/src/paperless/migrations/0005_applicationconfiguration_ai_enabled_and_more.py",
+      "to": "src/paperless/migrations/0005_applicationconfiguration_ai_enabled_and_more.py"
+    },
+    {
+      "from": "src/src/paperless/migrations/0006_applicationconfiguration_barcode_tag_split.py",
+      "to": "src/paperless/migrations/0006_applicationconfiguration_barcode_tag_split.py"
+    },
+    {
+      "from": "src/src/paperless/migrations/0007_optimize_integer_field_sizes.py",
+      "to": "src/paperless/migrations/0007_optimize_integer_field_sizes.py"
+    },
+    {
+      "from": "src/src/paperless/migrations/0008_replace_skip_archive_file.py",
+      "to": "src/paperless/migrations/0008_replace_skip_archive_file.py"
+    },
+    {
+      "from": "src/src/paperless/migrations/0009_alter_applicationconfiguration_options.py",
+      "to": "src/paperless/migrations/0009_alter_applicationconfiguration_options.py"
+    },
+    {
+      "from": "src/src/paperless/migrations/__init__.py",
+      "to": "src/paperless/migrations/__init__.py"
+    },
+    {
+      "from": "src/src/paperless/models.py",
+      "to": "src/paperless/models.py"
+    },
+    {
+      "from": "src/src/paperless/network.py",
+      "to": "src/paperless/network.py"
+    },
+    {
+      "from": "src/src/paperless/parsers/__init__.py",
+      "to": "src/paperless/parsers/__init__.py"
+    },
+    {
+      "from": "src/src/paperless/parsers/mail.py",
+      "to": "src/paperless/parsers/mail.py"
+    },
+    {
+      "from": "src/src/paperless/parsers/registry.py",
+      "to": "src/paperless/parsers/registry.py"
+    },
+    {
+      "from": "src/src/paperless/parsers/remote.py",
+      "to": "src/paperless/parsers/remote.py"
+    },
+    {
+      "from": "src/src/paperless/parsers/tesseract.py",
+      "to": "src/paperless/parsers/tesseract.py"
+    },
+    {
+      "from": "src/src/paperless/parsers/text.py",
+      "to": "src/paperless/parsers/text.py"
+    },
+    {
+      "from": "src/src/paperless/parsers/tika.py",
+      "to": "src/paperless/parsers/tika.py"
+    },
+    {
+      "from": "src/src/paperless/parsers/utils.py",
+      "to": "src/paperless/parsers/utils.py"
+    },
+    {
+      "from": "src/src/paperless/serialisers.py",
+      "to": "src/paperless/serialisers.py"
+    },
+    {
+      "from": "src/src/paperless/settings/__init__.py",
+      "to": "src/paperless/settings/__init__.py"
+    },
+    {
+      "from": "src/src/paperless/settings/custom.py",
+      "to": "src/paperless/settings/custom.py"
+    },
+    {
+      "from": "src/src/paperless/settings/parsers.py",
+      "to": "src/paperless/settings/parsers.py"
+    },
+    {
+      "from": "src/src/paperless/signals.py",
+      "to": "src/paperless/signals.py"
+    },
+    {
+      "from": "src/src/paperless/static/paperless/img/favicon.ico",
+      "to": "src/paperless/static/paperless/img/favicon.ico"
+    },
+    {
+      "from": "src/src/paperless/tests/__init__.py",
+      "to": "src/paperless/tests/__init__.py"
+    },
+    {
+      "from": "src/src/paperless/tests/conftest.py",
+      "to": "src/paperless/tests/conftest.py"
+    },
+    {
+      "from": "src/src/paperless/tests/parsers/__init__.py",
+      "to": "src/paperless/tests/parsers/__init__.py"
+    },
+    {
+      "from": "src/src/paperless/tests/parsers/conftest.py",
+      "to": "src/paperless/tests/parsers/conftest.py"
+    },
+    {
+      "from": "src/src/paperless/tests/parsers/test_convert_image_to_pdfa.py",
+      "to": "src/paperless/tests/parsers/test_convert_image_to_pdfa.py"
+    },
+    {
+      "from": "src/src/paperless/tests/parsers/test_mail_parser.py",
+      "to": "src/paperless/tests/parsers/test_mail_parser.py"
+    },
+    {
+      "from": "src/src/paperless/tests/parsers/test_mail_parser_live.py",
+      "to": "src/paperless/tests/parsers/test_mail_parser_live.py"
+    },
+    {
+      "from": "src/src/paperless/tests/parsers/test_parse_modes.py",
+      "to": "src/paperless/tests/parsers/test_parse_modes.py"
+    },
+    {
+      "from": "src/src/paperless/tests/parsers/test_remote_parser.py",
+      "to": "src/paperless/tests/parsers/test_remote_parser.py"
+    },
+    {
+      "from": "src/src/paperless/tests/parsers/test_tesseract_custom_settings.py",
+      "to": "src/paperless/tests/parsers/test_tesseract_custom_settings.py"
+    },
+    {
+      "from": "src/src/paperless/tests/parsers/test_tesseract_parser.py",
+      "to": "src/paperless/tests/parsers/test_tesseract_parser.py"
+    },
+    {
+      "from": "src/src/paperless/tests/parsers/test_text_parser.py",
+      "to": "src/paperless/tests/parsers/test_text_parser.py"
+    },
+    {
+      "from": "src/src/paperless/tests/parsers/test_tika_liva.py",
+      "to": "src/paperless/tests/parsers/test_tika_liva.py"
+    },
+    {
+      "from": "src/src/paperless/tests/parsers/test_tika_parser.py",
+      "to": "src/paperless/tests/parsers/test_tika_parser.py"
+    },
+    {
+      "from": "src/src/paperless/tests/samples/mail/broken.eml",
+      "to": "src/paperless/tests/samples/mail/broken.eml"
+    },
+    {
+      "from": "src/src/paperless/tests/samples/mail/first.pdf",
+      "to": "src/paperless/tests/samples/mail/first.pdf"
+    },
+    {
+      "from": "src/src/paperless/tests/samples/mail/html.eml",
+      "to": "src/paperless/tests/samples/mail/html.eml"
+    },
+    {
+      "from": "src/src/paperless/tests/samples/mail/html.eml.html",
+      "to": "src/paperless/tests/samples/mail/html.eml.html"
+    },
+    {
+      "from": "src/src/paperless/tests/samples/mail/html.eml.pdf",
+      "to": "src/paperless/tests/samples/mail/html.eml.pdf"
+    },
+    {
+      "from": "src/src/paperless/tests/samples/mail/html.eml.pdf.webp",
+      "to": "src/paperless/tests/samples/mail/html.eml.pdf.webp"
+    },
+    {
+      "from": "src/src/paperless/tests/samples/mail/sample.html",
+      "to": "src/paperless/tests/samples/mail/sample.html"
+    },
+    {
+      "from": "src/src/paperless/tests/samples/mail/sample.html.pdf",
+      "to": "src/paperless/tests/samples/mail/sample.html.pdf"
+    },
+    {
+      "from": "src/src/paperless/tests/samples/mail/sample.html.pdf.webp",
+      "to": "src/paperless/tests/samples/mail/sample.html.pdf.webp"
+    },
+    {
+      "from": "src/src/paperless/tests/samples/mail/sample.png",
+      "to": "src/paperless/tests/samples/mail/sample.png"
+    },
+    {
+      "from": "src/src/paperless/tests/samples/mail/second.pdf",
+      "to": "src/paperless/tests/samples/mail/second.pdf"
+    },
+    {
+      "from": "src/src/paperless/tests/samples/mail/simple_text.eml",
+      "to": "src/paperless/tests/samples/mail/simple_text.eml"
+    },
+    {
+      "from": "src/src/paperless/tests/samples/mail/simple_text.eml.pdf",
+      "to": "src/paperless/tests/samples/mail/simple_text.eml.pdf"
+    },
+    {
+      "from": "src/src/paperless/tests/samples/mail/simple_text.eml.pdf.webp",
+      "to": "src/paperless/tests/samples/mail/simple_text.eml.pdf.webp"
+    },
+    {
+      "from": "src/src/paperless/tests/samples/tesseract/document.webp",
+      "to": "src/paperless/tests/samples/tesseract/document.webp"
+    },
+    {
+      "from": "src/src/paperless/tests/samples/tesseract/encrypted.pdf",
+      "to": "src/paperless/tests/samples/tesseract/encrypted.pdf"
+    },
+    {
+      "from": "src/src/paperless/tests/samples/tesseract/multi-page-digital.pdf",
+      "to": "src/paperless/tests/samples/tesseract/multi-page-digital.pdf"
+    },
+    {
+      "from": "src/src/paperless/tests/samples/tesseract/multi-page-images-alpha-rgb.tiff",
+      "to": "src/paperless/tests/samples/tesseract/multi-page-images-alpha-rgb.tiff"
+    },
+    {
+      "from": "src/src/paperless/tests/samples/tesseract/multi-page-images-alpha.tiff",
+      "to": "src/paperless/tests/samples/tesseract/multi-page-images-alpha.tiff"
+    },
+    {
+      "from": "src/src/paperless/tests/samples/tesseract/multi-page-images.pdf",
+      "to": "src/paperless/tests/samples/tesseract/multi-page-images.pdf"
+    },
+    {
+      "from": "src/src/paperless/tests/samples/tesseract/multi-page-images.tiff",
+      "to": "src/paperless/tests/samples/tesseract/multi-page-images.tiff"
+    },
+    {
+      "from": "src/src/paperless/tests/samples/tesseract/multi-page-mixed.pdf",
+      "to": "src/paperless/tests/samples/tesseract/multi-page-mixed.pdf"
+    },
+    {
+      "from": "src/src/paperless/tests/samples/tesseract/no-text-alpha.png",
+      "to": "src/paperless/tests/samples/tesseract/no-text-alpha.png"
+    },
+    {
+      "from": "src/src/paperless/tests/samples/tesseract/rotated.pdf",
+      "to": "src/paperless/tests/samples/tesseract/rotated.pdf"
+    },
+    {
+      "from": "src/src/paperless/tests/samples/tesseract/rtl-test.pdf",
+      "to": "src/paperless/tests/samples/tesseract/rtl-test.pdf"
+    },
+    {
+      "from": "src/src/paperless/tests/samples/tesseract/signed.pdf",
+      "to": "src/paperless/tests/samples/tesseract/signed.pdf"
+    },
+    {
+      "from": "src/src/paperless/tests/samples/tesseract/simple-alpha.png",
+      "to": "src/paperless/tests/samples/tesseract/simple-alpha.png"
+    },
+    {
+      "from": "src/src/paperless/tests/samples/tesseract/simple-digital.pdf",
+      "to": "src/paperless/tests/samples/tesseract/simple-digital.pdf"
+    },
+    {
+      "from": "src/src/paperless/tests/samples/tesseract/simple-no-dpi.png",
+      "to": "src/paperless/tests/samples/tesseract/simple-no-dpi.png"
+    },
+    {
+      "from": "src/src/paperless/tests/samples/tesseract/simple.bmp",
+      "to": "src/paperless/tests/samples/tesseract/simple.bmp"
+    },
+    {
+      "from": "src/src/paperless/tests/samples/tesseract/simple.gif",
+      "to": "src/paperless/tests/samples/tesseract/simple.gif"
+    },
+    {
+      "from": "src/src/paperless/tests/samples/tesseract/simple.heic",
+      "to": "src/paperless/tests/samples/tesseract/simple.heic"
+    },
+    {
+      "from": "src/src/paperless/tests/samples/tesseract/simple.jpg",
+      "to": "src/paperless/tests/samples/tesseract/simple.jpg"
+    },
+    {
+      "from": "src/src/paperless/tests/samples/tesseract/simple.png",
+      "to": "src/paperless/tests/samples/tesseract/simple.png"
+    },
+    {
+      "from": "src/src/paperless/tests/samples/tesseract/simple.tif",
+      "to": "src/paperless/tests/samples/tesseract/simple.tif"
+    },
+    {
+      "from": "src/src/paperless/tests/samples/tesseract/single-page-mixed.pdf",
+      "to": "src/paperless/tests/samples/tesseract/single-page-mixed.pdf"
+    },
+    {
+      "from": "src/src/paperless/tests/samples/tesseract/with-form.pdf",
+      "to": "src/paperless/tests/samples/tesseract/with-form.pdf"
+    },
+    {
+      "from": "src/src/paperless/tests/samples/text/decode_error.txt",
+      "to": "src/paperless/tests/samples/text/decode_error.txt"
+    },
+    {
+      "from": "src/src/paperless/tests/samples/text/test.txt",
+      "to": "src/paperless/tests/samples/text/test.txt"
+    },
+    {
+      "from": "src/src/paperless/tests/samples/tika/multi-part-broken.odt",
+      "to": "src/paperless/tests/samples/tika/multi-part-broken.odt"
+    },
+    {
+      "from": "src/src/paperless/tests/samples/tika/sample.doc",
+      "to": "src/paperless/tests/samples/tika/sample.doc"
+    },
+    {
+      "from": "src/src/paperless/tests/samples/tika/sample.docx",
+      "to": "src/paperless/tests/samples/tika/sample.docx"
+    },
+    {
+      "from": "src/src/paperless/tests/samples/tika/sample.odt",
+      "to": "src/paperless/tests/samples/tika/sample.odt"
+    },
+    {
+      "from": "src/src/paperless/tests/settings/__init__.py",
+      "to": "src/paperless/tests/settings/__init__.py"
+    },
+    {
+      "from": "src/src/paperless/tests/settings/test_custom_parsers.py",
+      "to": "src/paperless/tests/settings/test_custom_parsers.py"
+    },
+    {
+      "from": "src/src/paperless/tests/settings/test_db_cache.py",
+      "to": "src/paperless/tests/settings/test_db_cache.py"
+    },
+    {
+      "from": "src/src/paperless/tests/settings/test_environment_parsers.py",
+      "to": "src/paperless/tests/settings/test_environment_parsers.py"
+    },
+    {
+      "from": "src/src/paperless/tests/settings/test_remote_user.py",
+      "to": "src/paperless/tests/settings/test_remote_user.py"
+    },
+    {
+      "from": "src/src/paperless/tests/settings/test_settings.py",
+      "to": "src/paperless/tests/settings/test_settings.py"
+    },
+    {
+      "from": "src/src/paperless/tests/test_adapter.py",
+      "to": "src/paperless/tests/test_adapter.py"
+    },
+    {
+      "from": "src/src/paperless/tests/test_api_auth.py",
+      "to": "src/paperless/tests/test_api_auth.py"
+    },
+    {
+      "from": "src/src/paperless/tests/test_celery.py",
+      "to": "src/paperless/tests/test_celery.py"
+    },
+    {
+      "from": "src/src/paperless/tests/test_checks.py",
+      "to": "src/paperless/tests/test_checks.py"
+    },
+    {
+      "from": "src/src/paperless/tests/test_checks_v3.py",
+      "to": "src/paperless/tests/test_checks_v3.py"
+    },
+    {
+      "from": "src/src/paperless/tests/test_logging.py",
+      "to": "src/paperless/tests/test_logging.py"
+    },
+    {
+      "from": "src/src/paperless/tests/test_migration_replace_skip_archive_file.py",
+      "to": "src/paperless/tests/test_migration_replace_skip_archive_file.py"
+    },
+    {
+      "from": "src/src/paperless/tests/test_ocr_config.py",
+      "to": "src/paperless/tests/test_ocr_config.py"
+    },
+    {
+      "from": "src/src/paperless/tests/test_parser_utils.py",
+      "to": "src/paperless/tests/test_parser_utils.py"
+    },
+    {
+      "from": "src/src/paperless/tests/test_registry.py",
+      "to": "src/paperless/tests/test_registry.py"
+    },
+    {
+      "from": "src/src/paperless/tests/test_signals.py",
+      "to": "src/paperless/tests/test_signals.py"
+    },
+    {
+      "from": "src/src/paperless/tests/test_utils.py",
+      "to": "src/paperless/tests/test_utils.py"
+    },
+    {
+      "from": "src/src/paperless/tests/test_views.py",
+      "to": "src/paperless/tests/test_views.py"
+    },
+    {
+      "from": "src/src/paperless/tests/test_websockets.py",
+      "to": "src/paperless/tests/test_websockets.py"
+    },
+    {
+      "from": "src/src/paperless/urls.py",
+      "to": "src/paperless/urls.py"
+    },
+    {
+      "from": "src/src/paperless/utils.py",
+      "to": "src/paperless/utils.py"
+    },
+    {
+      "from": "src/src/paperless/validators.py",
+      "to": "src/paperless/validators.py"
+    },
+    {
+      "from": "src/src/paperless/version.py",
+      "to": "src/paperless/version.py"
+    },
+    {
+      "from": "src/src/paperless/views.py",
+      "to": "src/paperless/views.py"
+    },
+    {
+      "from": "src/src/paperless/wsgi.py",
+      "to": "src/paperless/wsgi.py"
+    }
+  ],
+  "env_required": [
+    "DJANGO_SETTINGS_MODULE",
+    "SECRET_KEY",
+    "ACCOUNT_ALLOW_SIGNUPS",
+    "DISABLE_REGULAR_LOGIN",
+    "PAPERLESS_URL",
+    "ACCOUNT_DEFAULT_GROUPS",
+    "ALLOWED_HOSTS",
+    "AUTO_LOGIN_USERNAME",
+    "DEBUG",
+    "HTTP_REMOTE_USER_HEADER_NAME",
+    "REST_FRAMEWORK",
+    "CELERY_BROKER_URL",
+    "CELERY_RESULT_BACKEND",
+    "DATA_DIR",
+    "EMPTY_TRASH_DIR",
+    "MEDIA_ROOT",
+    "CONSUMPTION_DIR",
+    "CONVERT_BINARY",
+    "OCR_OUTPUT_TYPE",
+    "OCR_PAGES",
+    "OCR_LANGUAGE",
+    "OCR_MODE",
+    "ARCHIVE_FILE_GENERATION",
+    "OCR_IMAGE_DPI",
+    "OCR_CLEAN",
+    "OCR_DESKEW",
+    "OCR_ROTATE_PAGES",
+    "OCR_ROTATE_PAGES_THRESHOLD",
+    "OCR_MAX_IMAGE_PIXELS",
+    "OCR_COLOR_CONVERSION_STRATEGY",
+    "OCR_USER_ARGS"
+  ]
+}

@@ -1,0 +1,143 @@
+{
+  "$schema": "https://capsule-registry.pages.dev/schemas/install.v1.json",
+  "files": [
+    {
+      "from": "src/src/paperless_mail/__init__.py",
+      "to": "src/paperless_mail/__init__.py"
+    },
+    {
+      "from": "src/src/paperless_mail/admin.py",
+      "to": "src/paperless_mail/admin.py"
+    },
+    {
+      "from": "src/src/paperless_mail/apps.py",
+      "to": "src/paperless_mail/apps.py"
+    },
+    {
+      "from": "src/src/paperless_mail/filters.py",
+      "to": "src/paperless_mail/filters.py"
+    },
+    {
+      "from": "src/src/paperless_mail/mail.py",
+      "to": "src/paperless_mail/mail.py"
+    },
+    {
+      "from": "src/src/paperless_mail/management/__init__.py",
+      "to": "src/paperless_mail/management/__init__.py"
+    },
+    {
+      "from": "src/src/paperless_mail/management/commands/__init__.py",
+      "to": "src/paperless_mail/management/commands/__init__.py"
+    },
+    {
+      "from": "src/src/paperless_mail/management/commands/mail_fetcher.py",
+      "to": "src/paperless_mail/management/commands/mail_fetcher.py"
+    },
+    {
+      "from": "src/src/paperless_mail/migrations/0001_squashed.py",
+      "to": "src/paperless_mail/migrations/0001_squashed.py"
+    },
+    {
+      "from": "src/src/paperless_mail/migrations/0002_optimize_integer_field_sizes.py",
+      "to": "src/paperless_mail/migrations/0002_optimize_integer_field_sizes.py"
+    },
+    {
+      "from": "src/src/paperless_mail/migrations/0003_mailrule_stop_processing.py",
+      "to": "src/paperless_mail/migrations/0003_mailrule_stop_processing.py"
+    },
+    {
+      "from": "src/src/paperless_mail/migrations/__init__.py",
+      "to": "src/paperless_mail/migrations/__init__.py"
+    },
+    {
+      "from": "src/src/paperless_mail/models.py",
+      "to": "src/paperless_mail/models.py"
+    },
+    {
+      "from": "src/src/paperless_mail/oauth.py",
+      "to": "src/paperless_mail/oauth.py"
+    },
+    {
+      "from": "src/src/paperless_mail/preprocessor.py",
+      "to": "src/paperless_mail/preprocessor.py"
+    },
+    {
+      "from": "src/src/paperless_mail/serialisers.py",
+      "to": "src/paperless_mail/serialisers.py"
+    },
+    {
+      "from": "src/src/paperless_mail/tasks.py",
+      "to": "src/paperless_mail/tasks.py"
+    },
+    {
+      "from": "src/src/paperless_mail/templates/email_msg_template.html",
+      "to": "src/paperless_mail/templates/email_msg_template.html"
+    },
+    {
+      "from": "src/src/paperless_mail/templates/input.css",
+      "to": "src/paperless_mail/templates/input.css"
+    },
+    {
+      "from": "src/src/paperless_mail/templates/output.css",
+      "to": "src/paperless_mail/templates/output.css"
+    },
+    {
+      "from": "src/src/paperless_mail/templates/package-lock.json",
+      "to": "src/paperless_mail/templates/package-lock.json"
+    },
+    {
+      "from": "src/src/paperless_mail/templates/package.json",
+      "to": "src/paperless_mail/templates/package.json"
+    },
+    {
+      "from": "src/src/paperless_mail/templates/tailwind.config.js",
+      "to": "src/paperless_mail/templates/tailwind.config.js"
+    },
+    {
+      "from": "src/src/paperless_mail/tests/__init__.py",
+      "to": "src/paperless_mail/tests/__init__.py"
+    },
+    {
+      "from": "src/src/paperless_mail/tests/conftest.py",
+      "to": "src/paperless_mail/tests/conftest.py"
+    },
+    {
+      "from": "src/src/paperless_mail/tests/factories.py",
+      "to": "src/paperless_mail/tests/factories.py"
+    },
+    {
+      "from": "src/src/paperless_mail/tests/test_api.py",
+      "to": "src/paperless_mail/tests/test_api.py"
+    },
+    {
+      "from": "src/src/paperless_mail/tests/test_live_mail.py",
+      "to": "src/paperless_mail/tests/test_live_mail.py"
+    },
+    {
+      "from": "src/src/paperless_mail/tests/test_mail.py",
+      "to": "src/paperless_mail/tests/test_mail.py"
+    },
+    {
+      "from": "src/src/paperless_mail/tests/test_mail_oauth.py",
+      "to": "src/paperless_mail/tests/test_mail_oauth.py"
+    },
+    {
+      "from": "src/src/paperless_mail/tests/test_preprocessor.py",
+      "to": "src/paperless_mail/tests/test_preprocessor.py"
+    },
+    {
+      "from": "src/src/paperless_mail/views.py",
+      "to": "src/paperless_mail/views.py"
+    }
+  ],
+  "env_required": [
+    "GMAIL_OAUTH_CLIENT_ID",
+    "GMAIL_OAUTH_CLIENT_SECRET",
+    "OUTLOOK_OAUTH_CLIENT_ID",
+    "OUTLOOK_OAUTH_CLIENT_SECRET",
+    "OAUTH_CALLBACK_BASE_URL",
+    "PAPERLESS_URL",
+    "BASE_URL",
+    "DEBUG"
+  ]
+}

@@ -1,0 +1,210 @@
+{
+  "$schema": "https://capsule-registry.pages.dev/schemas/install.v1.json",
+  "files": [
+    {
+      "from": "src/src/locale/af_ZA/LC_MESSAGES/django.po",
+      "to": "src/locale/af_ZA/LC_MESSAGES/django.po"
+    },
+    {
+      "from": "src/src/locale/ar_AR/LC_MESSAGES/django.po",
+      "to": "src/locale/ar_AR/LC_MESSAGES/django.po"
+    },
+    {
+      "from": "src/src/locale/be_BY/LC_MESSAGES/django.po",
+      "to": "src/locale/be_BY/LC_MESSAGES/django.po"
+    },
+    {
+      "from": "src/src/locale/bg_BG/LC_MESSAGES/django.po",
+      "to": "src/locale/bg_BG/LC_MESSAGES/django.po"
+    },
+    {
+      "from": "src/src/locale/ca_ES/LC_MESSAGES/django.po",
+      "to": "src/locale/ca_ES/LC_MESSAGES/django.po"
+    },
+    {
+      "from": "src/src/locale/cs_CZ/LC_MESSAGES/django.po",
+      "to": "src/locale/cs_CZ/LC_MESSAGES/django.po"
+    },
+    {
+      "from": "src/src/locale/da_DK/LC_MESSAGES/django.po",
+      "to": "src/locale/da_DK/LC_MESSAGES/django.po"
+    },
+    {
+      "from": "src/src/locale/de_DE/LC_MESSAGES/django.po",
+      "to": "src/locale/de_DE/LC_MESSAGES/django.po"
+    },
+    {
+      "from": "src/src/locale/el_GR/LC_MESSAGES/django.po",
+      "to": "src/locale/el_GR/LC_MESSAGES/django.po"
+    },
+    {
+      "from": "src/src/locale/en_GB/LC_MESSAGES/django.po",
+      "to": "src/locale/en_GB/LC_MESSAGES/django.po"
+    },
+    {
+      "from": "src/src/locale/en_US/LC_MESSAGES/django.po",
+      "to": "src/locale/en_US/LC_MESSAGES/django.po"
+    },
+    {
+      "from": "src/src/locale/es_ES/LC_MESSAGES/django.po",
+      "to": "src/locale/es_ES/LC_MESSAGES/django.po"
+    },
+    {
+      "from": "src/src/locale/et_EE/LC_MESSAGES/django.po",
+      "to": "src/locale/et_EE/LC_MESSAGES/django.po"
+    },
+    {
+      "from": "src/src/locale/fa_IR/LC_MESSAGES/django.po",
+      "to": "src/locale/fa_IR/LC_MESSAGES/django.po"
+    },
+    {
+      "from": "src/src/locale/fi_FI/LC_MESSAGES/django.po",
+      "to": "src/locale/fi_FI/LC_MESSAGES/django.po"
+    },
+    {
+      "from": "src/src/locale/fr_FR/LC_MESSAGES/django.po",
+      "to": "src/locale/fr_FR/LC_MESSAGES/django.po"
+    },
+    {
+      "from": "src/src/locale/he_IL/LC_MESSAGES/django.po",
+      "to": "src/locale/he_IL/LC_MESSAGES/django.po"
+    },
+    {
+      "from": "src/src/locale/hi_IN/LC_MESSAGES/django.po",
+      "to": "src/locale/hi_IN/LC_MESSAGES/django.po"
+    },
+    {
+      "from": "src/src/locale/hr_HR/LC_MESSAGES/django.po",
+      "to": "src/locale/hr_HR/LC_MESSAGES/django.po"
+    },
+    {
+      "from": "src/src/locale/hu_HU/LC_MESSAGES/django.po",
+      "to": "src/locale/hu_HU/LC_MESSAGES/django.po"
+    },
+    {
+      "from": "src/src/locale/id_ID/LC_MESSAGES/django.po",
+      "to": "src/locale/id_ID/LC_MESSAGES/django.po"
+    },
+    {
+      "from": "src/src/locale/it_IT/LC_MESSAGES/django.po",
+      "to": "src/locale/it_IT/LC_MESSAGES/django.po"
+    },
+    {
+      "from": "src/src/locale/ja_JP/LC_MESSAGES/django.po",
+      "to": "src/locale/ja_JP/LC_MESSAGES/django.po"
+    },
+    {
+      "from": "src/src/locale/km_KH/LC_MESSAGES/django.po",
+      "to": "src/locale/km_KH/LC_MESSAGES/django.po"
+    },
+    {
+      "from": "src/src/locale/ko_KR/LC_MESSAGES/django.po",
+      "to": "src/locale/ko_KR/LC_MESSAGES/django.po"
+    },
+    {
+      "from": "src/src/locale/la_LA/LC_MESSAGES/django.po",
+      "to": "src/locale/la_LA/LC_MESSAGES/django.po"
+    },
+    {
+      "from": "src/src/locale/lb_LU/LC_MESSAGES/django.po",
+      "to": "src/locale/lb_LU/LC_MESSAGES/django.po"
+    },
+    {
+      "from": "src/src/locale/lt_LT/LC_MESSAGES/django.po",
+      "to": "src/locale/lt_LT/LC_MESSAGES/django.po"
+    },
+    {
+      "from": "src/src/locale/lv_LV/LC_MESSAGES/django.po",
+      "to": "src/locale/lv_LV/LC_MESSAGES/django.po"
+    },
+    {
+      "from": "src/src/locale/mk_MK/LC_MESSAGES/django.po",
+      "to": "src/locale/mk_MK/LC_MESSAGES/django.po"
+    },
+    {
+      "from": "src/src/locale/ms_MY/LC_MESSAGES/django.po",
+      "to": "src/locale/ms_MY/LC_MESSAGES/django.po"
+    },
+    {
+      "from": "src/src/locale/nb_NO/LC_MESSAGES/django.po",
+      "to": "src/locale/nb_NO/LC_MESSAGES/django.po"
+    },
+    {
+      "from": "src/src/locale/nl_NL/LC_MESSAGES/django.po",
+      "to": "src/locale/nl_NL/LC_MESSAGES/django.po"
+    },
+    {
+      "from": "src/src/locale/no_NO/LC_MESSAGES/django.po",
+      "to": "src/locale/no_NO/LC_MESSAGES/django.po"
+    },
+    {
+      "from": "src/src/locale/pl_PL/LC_MESSAGES/django.po",
+      "to": "src/locale/pl_PL/LC_MESSAGES/django.po"
+    },
+    {
+      "from": "src/src/locale/pt_BR/LC_MESSAGES/django.po",
+      "to": "src/locale/pt_BR/LC_MESSAGES/django.po"
+    },
+    {
+      "from": "src/src/locale/pt_PT/LC_MESSAGES/django.po",
+      "to": "src/locale/pt_PT/LC_MESSAGES/django.po"
+    },
+    {
+      "from": "src/src/locale/ro_RO/LC_MESSAGES/django.po",
+      "to": "src/locale/ro_RO/LC_MESSAGES/django.po"
+    },
+    {
+      "from": "src/src/locale/ru_RU/LC_MESSAGES/django.po",
+      "to": "src/locale/ru_RU/LC_MESSAGES/django.po"
+    },
+    {
+      "from": "src/src/locale/sk_SK/LC_MESSAGES/django.po",
+      "to": "src/locale/sk_SK/LC_MESSAGES/django.po"
+    },
+    {
+      "from": "src/src/locale/sl_SI/LC_MESSAGES/django.po",
+      "to": "src/locale/sl_SI/LC_MESSAGES/django.po"
+    },
+    {
+      "from": "src/src/locale/sq_AL/LC_MESSAGES/django.po",
+      "to": "src/locale/sq_AL/LC_MESSAGES/django.po"
+    },
+    {
+      "from": "src/src/locale/sr_CS/LC_MESSAGES/django.po",
+      "to": "src/locale/sr_CS/LC_MESSAGES/django.po"
+    },
+    {
+      "from": "src/src/locale/sv_SE/LC_MESSAGES/django.po",
+      "to": "src/locale/sv_SE/LC_MESSAGES/django.po"
+    },
+    {
+      "from": "src/src/locale/th_TH/LC_MESSAGES/django.po",
+      "to": "src/locale/th_TH/LC_MESSAGES/django.po"
+    },
+    {
+      "from": "src/src/locale/tr_TR/LC_MESSAGES/django.po",
+      "to": "src/locale/tr_TR/LC_MESSAGES/django.po"
+    },
+    {
+      "from": "src/src/locale/uk_UA/LC_MESSAGES/django.po",
+      "to": "src/locale/uk_UA/LC_MESSAGES/django.po"
+    },
+    {
+      "from": "src/src/locale/vi_VN/LC_MESSAGES/django.po",
+      "to": "src/locale/vi_VN/LC_MESSAGES/django.po"
+    },
+    {
+      "from": "src/src/locale/xh_ZA/LC_MESSAGES/django.po",
+      "to": "src/locale/xh_ZA/LC_MESSAGES/django.po"
+    },
+    {
+      "from": "src/src/locale/zh_CN/LC_MESSAGES/django.po",
+      "to": "src/locale/zh_CN/LC_MESSAGES/django.po"
+    },
+    {
+      "from": "src/src/locale/zh_TW/LC_MESSAGES/django.po",
+      "to": "src/locale/zh_TW/LC_MESSAGES/django.po"
+    }
+  ],
+  "env_required": []
+}

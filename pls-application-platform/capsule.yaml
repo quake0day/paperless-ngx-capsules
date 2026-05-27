@@ -1,0 +1,233 @@
+apiVersion: capsule.dev/v0.1
+kind: Capsule
+name: pls-application-platform
+version: 0.1.0
+type: subsystem
+purpose:
+  summary: 'Provides the foundational Django application, API endpoints, core parsing
+    services, and general application settings.
+
+    '
+  owns:
+  - src/manage.py
+  - src/paperless/__init__.py
+  - src/paperless/adapter.py
+  - src/paperless/admin.py
+  - src/paperless/apps.py
+  - src/paperless/asgi.py
+  - src/paperless/auth.py
+  - src/paperless/celery.py
+  - src/paperless/checks.py
+  - src/paperless/config.py
+  - src/paperless/consumers.py
+  - src/paperless/db_cache.py
+  - src/paperless/filters.py
+  - src/paperless/logging.py
+  - src/paperless/middleware.py
+  - src/paperless/models.py
+  - src/paperless/parsers/
+  - src/paperless/settings.py
+  - src/paperless/signals.py
+  - src/paperless/urls.py
+  - src/paperless/version.py
+  does_not_own:
+  - documents/
+  - Third-party libraries (e.g., django, rest_framework, allauth, celery, channels,
+    kombu, cachalot, django_filters)
+  - System binaries (e.g., tesseract, gs, convert)
+interfaces:
+  provides:
+  - kind: http_api
+    name: Django REST Framework API
+    description: Provides the core HTTP API endpoints for the application, including
+      authentication, user management, and configuration.
+  - kind: http_api
+    name: Django Admin Interface
+    description: Provides the Django administration interface with custom user management.
+  - kind: http_api
+    name: Allauth Authentication Endpoints
+    description: Provides user registration, login, password reset, and social account
+      integration.
+  - kind: websocket
+    name: Status Updates WebSocket
+    description: Provides real-time status updates and document change notifications
+      to connected clients.
+  - kind: cli
+    name: Django Management Commands
+    description: Provides standard Django management commands (e.g., `runserver`,
+      `migrate`) via `manage.py`.
+  - kind: library
+    name: Celery Application Instance
+    description: The main Celery application instance for background task processing,
+      including a custom signed-pickle serializer.
+  - kind: library
+    name: Application Configuration Services
+    description: Provides dataclass-based access to application settings, including
+      OCR, barcode, and other core configurations, backed by `ApplicationConfiguration`
+      model and Django settings.
+  - kind: library
+    name: Core Application Checks
+    description: Provides runtime checks for required paths, binary availability,
+      and critical setting values.
+  - kind: library
+    name: Custom Authentication Middleware/Backends
+    description: Provides custom authentication logic including auto-login, HTTP Remote
+      User, and Angular dev server override.
+  - kind: library
+    name: Signed Pickle Celery Serializer
+    description: A custom Celery serializer that uses HMAC-SHA256 for integrity verification
+      of pickled messages, leveraging Django's `SECRET_KEY`.
+  - kind: event
+    name: user_login_failed (Django signal)
+    description: Connects to Django's `user_login_failed` signal for handling failed
+      login attempts.
+  - kind: event
+    name: social_account_updated (Allauth signal)
+    description: Connects to Allauth's `social_account_updated` signal for handling
+      social account updates.
+  - kind: library
+    name: ConsumeTaskFormatter (Logging)
+    description: Custom logging formatter to prepend task correlation IDs to messages
+      during document consumption.
+  - kind: library
+    name: Database Cache Invalidation
+    description: Provides a utility function to invalidate the `cachalot` database
+      query cache.
+  requires:
+  - kind: database
+    name: PostgreSQL (or other Django-supported DB)
+    description: Requires a relational database for storing Django models, user data,
+      application configuration, and other core application data.
+  - kind: message_broker
+    name: Redis (or other Celery-supported broker)
+    description: Requires a message broker for Celery to queue and process background
+      tasks.
+  - kind: cache_store
+    name: Redis (or other Django-supported cache)
+    description: Requires a cache store for Django's caching mechanisms and `cachalot`
+      database query caching.
+  - kind: filesystem
+    name: PAPERLESS_DATA_DIR
+    description: Requires a writable directory for general application data.
+  - kind: filesystem
+    name: PAPERLESS_EMPTY_TRASH_DIR
+    description: Requires a writable directory for temporary trash files.
+  - kind: filesystem
+    name: PAPERLESS_MEDIA_ROOT
+    description: Requires a writable directory for user-uploaded media files.
+  - kind: filesystem
+    name: PAPERLESS_CONSUMPTION_DIR
+    description: Requires a writable directory for document consumption.
+  - kind: binary
+    name: tesseract
+    description: Requires the Tesseract OCR engine for text recognition.
+  - kind: binary
+    name: gs (Ghostscript)
+    description: Requires Ghostscript for PDF manipulation.
+  - kind: binary
+    name: convert (ImageMagick)
+    description: Requires ImageMagick's `convert` utility for image processing.
+  - kind: library
+    name: documents.models.Document
+    from_capsule: pls-document-management
+    description: Requires the `Document` model and related global objects for checking
+      initial install status and managing documents.
+  - kind: library
+    name: documents.plugins.helpers
+    from_capsule: pls-document-management
+    description: Requires helper functions and data structures for document-related
+      events and permissions in WebSocket consumers.
+  - kind: library
+    name: paperless.models.ApplicationConfiguration
+    description: Requires the `ApplicationConfiguration` model to store and retrieve
+      application-wide settings.
+  - kind: library
+    name: paperless.version.__full_version_str__
+    description: Requires the application version string for logging and API headers.
+  - kind: library
+    name: paperless.parsers.registry.init_builtin_parsers
+    description: Requires the function to initialize built-in document parsers in
+      Celery workers.
+  - kind: library
+    name: paperless.signals
+    description: Requires internal signal handlers for failed logins and social account
+      updates.
+dependencies:
+  capsules:
+  - name: pls-document-management
+    version: '>=0.1.0'
+  - name: pls-i18n
+    version: '>=0.1.0'
+agent:
+  summary_for_ai: 'This capsule is the core Django application for Paperless-ngx.
+    It provides the main API endpoints, handles user authentication (including social
+    accounts and custom adapters), manages application-wide settings (OCR, barcodes,
+    paths), sets up Celery for background tasks with a custom secure serializer, and
+    establishes WebSocket connections for real-time updates. It performs critical
+    runtime checks for required binaries and directory permissions. An AI agent working
+    on this capsule should be proficient in Django, Django REST Framework, Celery,
+    and Channels, and understand the security implications of authentication, serialization,
+    and file system interactions. Changes to core settings, authentication flows,
+    or background task processing will likely reside here.
+
+    '
+  avoid:
+  - Modifying the `signed-pickle` Celery serializer without a thorough understanding
+    of HMAC-SHA256 and pickle deserialization vulnerabilities.
+  - Disabling path or binary checks, as this will lead to runtime failures in document
+    consumption or storage.
+  - Running the application with `DEBUG` mode enabled in a production environment
+    due to severe security risks.
+  - Changing authentication logic in `adapter.py` or `auth.py` without considering
+    allauth/Django security best practices and potential impact on user login flows.
+  - Altering the `DJANGO_SETTINGS_MODULE` environment variable, as it is critical
+    for the application's configuration loading.
+verification:
+  invariants:
+  - The `DJANGO_SETTINGS_MODULE` environment variable must always be set to `paperless.settings`
+    for the application to load its configuration.
+  - The `SECRET_KEY` Django setting must be unique, strong, and kept secret, especially
+    as it's used for Celery message signing.
+  - All directories specified by `DATA_DIR`, `EMPTY_TRASH_DIR`, `MEDIA_ROOT`, and
+    `CONSUMPTION_DIR` must exist and be writable by the user running the Paperless
+    services.
+  - Essential binaries (`tesseract`, `gs`, `convert`) must be discoverable in the
+    system's PATH.
+  - Only superusers can change the superuser status of other users via the admin interface.
+  - The Celery `signed-pickle` serializer must correctly verify HMAC signatures to
+    prevent deserialization attacks.
+x-reuse:
+  notes: 'To reuse this capsule, a consumer would need to:
+
+    1.  Rename the `paperless` Django application name and update `DJANGO_SETTINGS_MODULE`
+    from `paperless.settings` to the new application name.
+
+    2.  Replace or reconfigure the `SECRET_KEY` environment variable with a new, unique
+    secret.
+
+    3.  Update `PAPERLESS_URL` if the application''s base URL changes.
+
+    4.  Adjust `AUTO_LOGIN_USERNAME` and `HTTP_REMOTE_USER_HEADER_NAME` if different
+    auto-login or remote user authentication strategies are desired.
+
+    5.  Reconfigure all `CELERY_` prefixed environment variables (e.g., `CELERY_BROKER_URL`,
+    `CELERY_RESULT_BACKEND`) to point to the new message broker and result backend.
+
+    6.  Define and ensure writability of `DATA_DIR`, `EMPTY_TRASH_DIR`, `MEDIA_ROOT`,
+    and `CONSUMPTION_DIR` for the new environment.
+
+    7.  Ensure `tesseract`, `gs`, and `convert` binaries are installed and accessible
+    in the system''s PATH.
+
+    8.  Update `REST_FRAMEWORK` settings, particularly `ALLOWED_VERSIONS` and `DEFAULT_AUTHENTICATION_CLASSES`,
+    to match the new API versioning and authentication requirements.
+
+    9.  Modify the `pngx_cachalot_` prefix in `db_cache.py` if a different cache key
+    namespace is preferred.
+
+    10. Adjust the `status_updates` WebSocket group name in `consumers.py` if a different
+    group identifier is needed.
+
+    '
+x-reconstruct:
+  install: install.json

@@ -1,0 +1,74 @@
+apiVersion: capsule.dev/v0.1
+kind: Capsule
+name: pls-i18n
+version: 0.1.0
+type: library
+purpose:
+  summary: 'Contains all internationalization (i18n) message catalogs and translation
+    files for the application.
+
+    '
+  owns:
+  - src/locale/
+  - src/locale/*/LC_MESSAGES/django.po
+  does_not_own:
+  - documents/apps.py
+  - documents/filters.py
+  - documents/models.py
+  - paperless_mail/models.py
+interfaces:
+  provides:
+  - kind: library
+    name: i18n_message_catalogs
+    description: Provides Gettext Portable Object (.po) files containing translated
+      strings for the Paperless-ngx application in various languages.
+dependencies:
+  capsules:
+  - name: pls-application-platform
+    version: '>=0.1.0'
+  - name: pls-document-management
+    version: '>=0.1.0'
+  - name: pls-mail-processor
+    version: '>=0.1.0'
+agent:
+  summary_for_ai: 'This capsule contains all localization files (`.po` files) for
+    various languages of the Paperless-ngx application. It provides translated strings
+    for UI elements, error messages, and other textual content used across the `pls-application-platform`,
+    `pls-document-management`, and `pls-mail-processor` capsules. Modifications involve
+    updating or adding new translation strings in the appropriate language files,
+    typically managed via Crowdin or similar i18n tools.
+
+    '
+  avoid:
+  - Do not modify the 'msgid' entries, as these are the source strings from the application
+    code.
+  - Do not manually edit the 'POT-Creation-Date' or 'PO-Revision-Date' headers, as
+    these are managed by the translation workflow.
+  - Do not add or remove '.po' files without coordinating with the overall internationalization
+    strategy and build process.
+verification:
+  invariants:
+  - All '.po' files must be valid Gettext Portable Object files.
+  - The 'msgid' entries in all '.po' files must accurately reflect the translatable
+    strings present in the application's source code.
+  - Each '.po' file must contain a 'Language' header corresponding to its directory
+    name (e.g., 'af_ZA' for 'src/locale/af_ZA/').
+x-reuse:
+  notes: 'To reuse this capsule in a different project, the ''Project-Id-Version''
+    header (currently ''paperless-ngx'') in all ''.po'' files would need to be updated
+    to reflect the new project name. The ''X-Crowdin-Project'' (e.g., ''paperless-ngx''),
+    ''X-Crowdin-Project-ID'' (e.g., ''500308''), ''X-Crowdin-Language'' (e.g., ''af''),
+    ''X-Crowdin-File'' (e.g., ''/dev/src/locale/en_US/LC_MESSAGES/django.po''), and
+    ''X-Crowdin-File-ID'' (e.g., ''14'') headers are specific to the Paperless-ngx
+    Crowdin integration and would need to be removed or reconfigured for a new translation
+    management system. The ''msgid'' entries are tightly coupled to the source code
+    of ''pls-application-platform'', ''pls-document-management'', and ''pls-mail-processor''.
+    A new consumer would need to regenerate these ''msgid'' entries from their own
+    application''s source code or replace them entirely with their own translatable
+    strings. The directory structure ''src/locale/<lang_code>/LC_MESSAGES/'' is standard
+    for Gettext but might need adjustment if the new application uses a different
+    i18n loading mechanism or path.
+
+    '
+x-reconstruct:
+  install: install.json

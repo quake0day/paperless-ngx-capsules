@@ -1,0 +1,989 @@
+{
+  "$schema": "https://capsule-registry.pages.dev/schemas/install.v1.json",
+  "files": [
+    {
+      "from": "src/src/documents/__init__.py",
+      "to": "src/documents/__init__.py"
+    },
+    {
+      "from": "src/src/documents/admin.py",
+      "to": "src/documents/admin.py"
+    },
+    {
+      "from": "src/src/documents/apps.py",
+      "to": "src/documents/apps.py"
+    },
+    {
+      "from": "src/src/documents/barcodes.py",
+      "to": "src/documents/barcodes.py"
+    },
+    {
+      "from": "src/src/documents/bulk_download.py",
+      "to": "src/documents/bulk_download.py"
+    },
+    {
+      "from": "src/src/documents/bulk_edit.py",
+      "to": "src/documents/bulk_edit.py"
+    },
+    {
+      "from": "src/src/documents/caching.py",
+      "to": "src/documents/caching.py"
+    },
+    {
+      "from": "src/src/documents/checks.py",
+      "to": "src/documents/checks.py"
+    },
+    {
+      "from": "src/src/documents/classifier.py",
+      "to": "src/documents/classifier.py"
+    },
+    {
+      "from": "src/src/documents/conditionals.py",
+      "to": "src/documents/conditionals.py"
+    },
+    {
+      "from": "src/src/documents/consumer.py",
+      "to": "src/documents/consumer.py"
+    },
+    {
+      "from": "src/src/documents/context_processors.py",
+      "to": "src/documents/context_processors.py"
+    },
+    {
+      "from": "src/src/documents/converters.py",
+      "to": "src/documents/converters.py"
+    },
+    {
+      "from": "src/src/documents/data_models.py",
+      "to": "src/documents/data_models.py"
+    },
+    {
+      "from": "src/src/documents/double_sided.py",
+      "to": "src/documents/double_sided.py"
+    },
+    {
+      "from": "src/src/documents/file_handling.py",
+      "to": "src/documents/file_handling.py"
+    },
+    {
+      "from": "src/src/documents/filters.py",
+      "to": "src/documents/filters.py"
+    },
+    {
+      "from": "src/src/documents/loggers.py",
+      "to": "src/documents/loggers.py"
+    },
+    {
+      "from": "src/src/documents/mail.py",
+      "to": "src/documents/mail.py"
+    },
+    {
+      "from": "src/src/documents/management/__init__.py",
+      "to": "src/documents/management/__init__.py"
+    },
+    {
+      "from": "src/src/documents/management/commands/__init__.py",
+      "to": "src/documents/management/commands/__init__.py"
+    },
+    {
+      "from": "src/src/documents/management/commands/base.py",
+      "to": "src/documents/management/commands/base.py"
+    },
+    {
+      "from": "src/src/documents/management/commands/convert_mariadb_uuid.py",
+      "to": "src/documents/management/commands/convert_mariadb_uuid.py"
+    },
+    {
+      "from": "src/src/documents/management/commands/document_archiver.py",
+      "to": "src/documents/management/commands/document_archiver.py"
+    },
+    {
+      "from": "src/src/documents/management/commands/document_consumer.py",
+      "to": "src/documents/management/commands/document_consumer.py"
+    },
+    {
+      "from": "src/src/documents/management/commands/document_create_classifier.py",
+      "to": "src/documents/management/commands/document_create_classifier.py"
+    },
+    {
+      "from": "src/src/documents/management/commands/document_exporter.py",
+      "to": "src/documents/management/commands/document_exporter.py"
+    },
+    {
+      "from": "src/src/documents/management/commands/document_fuzzy_match.py",
+      "to": "src/documents/management/commands/document_fuzzy_match.py"
+    },
+    {
+      "from": "src/src/documents/management/commands/document_importer.py",
+      "to": "src/documents/management/commands/document_importer.py"
+    },
+    {
+      "from": "src/src/documents/management/commands/document_index.py",
+      "to": "src/documents/management/commands/document_index.py"
+    },
+    {
+      "from": "src/src/documents/management/commands/document_llmindex.py",
+      "to": "src/documents/management/commands/document_llmindex.py"
+    },
+    {
+      "from": "src/src/documents/management/commands/document_renamer.py",
+      "to": "src/documents/management/commands/document_renamer.py"
+    },
+    {
+      "from": "src/src/documents/management/commands/document_retagger.py",
+      "to": "src/documents/management/commands/document_retagger.py"
+    },
+    {
+      "from": "src/src/documents/management/commands/document_sanity_checker.py",
+      "to": "src/documents/management/commands/document_sanity_checker.py"
+    },
+    {
+      "from": "src/src/documents/management/commands/document_thumbnails.py",
+      "to": "src/documents/management/commands/document_thumbnails.py"
+    },
+    {
+      "from": "src/src/documents/management/commands/manage_superuser.py",
+      "to": "src/documents/management/commands/manage_superuser.py"
+    },
+    {
+      "from": "src/src/documents/management/commands/mixins.py",
+      "to": "src/documents/management/commands/mixins.py"
+    },
+    {
+      "from": "src/src/documents/management/commands/prune_audit_logs.py",
+      "to": "src/documents/management/commands/prune_audit_logs.py"
+    },
+    {
+      "from": "src/src/documents/matching.py",
+      "to": "src/documents/matching.py"
+    },
+    {
+      "from": "src/src/documents/migrations/0001_squashed.py",
+      "to": "src/documents/migrations/0001_squashed.py"
+    },
+    {
+      "from": "src/src/documents/migrations/0002_squashed.py",
+      "to": "src/documents/migrations/0002_squashed.py"
+    },
+    {
+      "from": "src/src/documents/migrations/0003_remove_document_storage_type.py",
+      "to": "src/documents/migrations/0003_remove_document_storage_type.py"
+    },
+    {
+      "from": "src/src/documents/migrations/0004_workflowtrigger_filter_has_any_correspondents_and_more.py",
+      "to": "src/documents/migrations/0004_workflowtrigger_filter_has_any_correspondents_and_more.py"
+    },
+    {
+      "from": "src/src/documents/migrations/0005_alter_document_checksum_unique.py",
+      "to": "src/documents/migrations/0005_alter_document_checksum_unique.py"
+    },
+    {
+      "from": "src/src/documents/migrations/0006_document_content_length.py",
+      "to": "src/documents/migrations/0006_document_content_length.py"
+    },
+    {
+      "from": "src/src/documents/migrations/0007_sharelinkbundle.py",
+      "to": "src/documents/migrations/0007_sharelinkbundle.py"
+    },
+    {
+      "from": "src/src/documents/migrations/0008_workflowaction_passwords_alter_workflowaction_type.py",
+      "to": "src/documents/migrations/0008_workflowaction_passwords_alter_workflowaction_type.py"
+    },
+    {
+      "from": "src/src/documents/migrations/0009_alter_document_content_length.py",
+      "to": "src/documents/migrations/0009_alter_document_content_length.py"
+    },
+    {
+      "from": "src/src/documents/migrations/0010_optimize_integer_field_sizes.py",
+      "to": "src/documents/migrations/0010_optimize_integer_field_sizes.py"
+    },
+    {
+      "from": "src/src/documents/migrations/0011_alter_workflowaction_type.py",
+      "to": "src/documents/migrations/0011_alter_workflowaction_type.py"
+    },
+    {
+      "from": "src/src/documents/migrations/0012_document_root_document.py",
+      "to": "src/documents/migrations/0012_document_root_document.py"
+    },
+    {
+      "from": "src/src/documents/migrations/0013_alter_paperlesstask_task_name.py",
+      "to": "src/documents/migrations/0013_alter_paperlesstask_task_name.py"
+    },
+    {
+      "from": "src/src/documents/migrations/0014_savedview_visibility_to_ui_settings.py",
+      "to": "src/documents/migrations/0014_savedview_visibility_to_ui_settings.py"
+    },
+    {
+      "from": "src/src/documents/migrations/0015_document_version_index_and_more.py",
+      "to": "src/documents/migrations/0015_document_version_index_and_more.py"
+    },
+    {
+      "from": "src/src/documents/migrations/0016_sha256_checksums.py",
+      "to": "src/documents/migrations/0016_sha256_checksums.py"
+    },
+    {
+      "from": "src/src/documents/migrations/0017_migrate_fulltext_query_field_prefixes.py",
+      "to": "src/documents/migrations/0017_migrate_fulltext_query_field_prefixes.py"
+    },
+    {
+      "from": "src/src/documents/migrations/0018_saved_view_simple_search_rules.py",
+      "to": "src/documents/migrations/0018_saved_view_simple_search_rules.py"
+    },
+    {
+      "from": "src/src/documents/migrations/0019_task_system_redesign.py",
+      "to": "src/documents/migrations/0019_task_system_redesign.py"
+    },
+    {
+      "from": "src/src/documents/migrations/0020_drop_celery_results.py",
+      "to": "src/documents/migrations/0020_drop_celery_results.py"
+    },
+    {
+      "from": "src/src/documents/migrations/__init__.py",
+      "to": "src/documents/migrations/__init__.py"
+    },
+    {
+      "from": "src/src/documents/models.py",
+      "to": "src/documents/models.py"
+    },
+    {
+      "from": "src/src/documents/parsers.py",
+      "to": "src/documents/parsers.py"
+    },
+    {
+      "from": "src/src/documents/permissions.py",
+      "to": "src/documents/permissions.py"
+    },
+    {
+      "from": "src/src/documents/plugins/__init__.py",
+      "to": "src/documents/plugins/__init__.py"
+    },
+    {
+      "from": "src/src/documents/plugins/base.py",
+      "to": "src/documents/plugins/base.py"
+    },
+    {
+      "from": "src/src/documents/plugins/date_parsing/__init__.py",
+      "to": "src/documents/plugins/date_parsing/__init__.py"
+    },
+    {
+      "from": "src/src/documents/plugins/date_parsing/base.py",
+      "to": "src/documents/plugins/date_parsing/base.py"
+    },
+    {
+      "from": "src/src/documents/plugins/date_parsing/regex_parser.py",
+      "to": "src/documents/plugins/date_parsing/regex_parser.py"
+    },
+    {
+      "from": "src/src/documents/plugins/helpers.py",
+      "to": "src/documents/plugins/helpers.py"
+    },
+    {
+      "from": "src/src/documents/regex.py",
+      "to": "src/documents/regex.py"
+    },
+    {
+      "from": "src/src/documents/resources/document.webp",
+      "to": "src/documents/resources/document.webp"
+    },
+    {
+      "from": "src/src/documents/sanity_checker.py",
+      "to": "src/documents/sanity_checker.py"
+    },
+    {
+      "from": "src/src/documents/schema.py",
+      "to": "src/documents/schema.py"
+    },
+    {
+      "from": "src/src/documents/search/__init__.py",
+      "to": "src/documents/search/__init__.py"
+    },
+    {
+      "from": "src/src/documents/search/_backend.py",
+      "to": "src/documents/search/_backend.py"
+    },
+    {
+      "from": "src/src/documents/search/_normalize.py",
+      "to": "src/documents/search/_normalize.py"
+    },
+    {
+      "from": "src/src/documents/search/_query.py",
+      "to": "src/documents/search/_query.py"
+    },
+    {
+      "from": "src/src/documents/search/_schema.py",
+      "to": "src/documents/search/_schema.py"
+    },
+    {
+      "from": "src/src/documents/search/_tokenizer.py",
+      "to": "src/documents/search/_tokenizer.py"
+    },
+    {
+      "from": "src/src/documents/serialisers.py",
+      "to": "src/documents/serialisers.py"
+    },
+    {
+      "from": "src/src/documents/settings.py",
+      "to": "src/documents/settings.py"
+    },
+    {
+      "from": "src/src/documents/signals/__init__.py",
+      "to": "src/documents/signals/__init__.py"
+    },
+    {
+      "from": "src/src/documents/signals/handlers.py",
+      "to": "src/documents/signals/handlers.py"
+    },
+    {
+      "from": "src/src/documents/static/base.css",
+      "to": "src/documents/static/base.css"
+    },
+    {
+      "from": "src/src/documents/tasks.py",
+      "to": "src/documents/tasks.py"
+    },
+    {
+      "from": "src/src/documents/templates/account/account_inactive.html",
+      "to": "src/documents/templates/account/account_inactive.html"
+    },
+    {
+      "from": "src/src/documents/templates/account/email/base_message.txt",
+      "to": "src/documents/templates/account/email/base_message.txt"
+    },
+    {
+      "from": "src/src/documents/templates/account/login.html",
+      "to": "src/documents/templates/account/login.html"
+    },
+    {
+      "from": "src/src/documents/templates/account/password_reset.html",
+      "to": "src/documents/templates/account/password_reset.html"
+    },
+    {
+      "from": "src/src/documents/templates/account/password_reset_done.html",
+      "to": "src/documents/templates/account/password_reset_done.html"
+    },
+    {
+      "from": "src/src/documents/templates/account/password_reset_from_key.html",
+      "to": "src/documents/templates/account/password_reset_from_key.html"
+    },
+    {
+      "from": "src/src/documents/templates/account/password_reset_from_key_done.html",
+      "to": "src/documents/templates/account/password_reset_from_key_done.html"
+    },
+    {
+      "from": "src/src/documents/templates/account/signup.html",
+      "to": "src/documents/templates/account/signup.html"
+    },
+    {
+      "from": "src/src/documents/templates/index.html",
+      "to": "src/documents/templates/index.html"
+    },
+    {
+      "from": "src/src/documents/templates/mfa/authenticate.html",
+      "to": "src/documents/templates/mfa/authenticate.html"
+    },
+    {
+      "from": "src/src/documents/templates/paperless-ngx/base.html",
+      "to": "src/documents/templates/paperless-ngx/base.html"
+    },
+    {
+      "from": "src/src/documents/templates/paperless-ngx/snippets/svg_leaf.html",
+      "to": "src/documents/templates/paperless-ngx/snippets/svg_leaf.html"
+    },
+    {
+      "from": "src/src/documents/templates/paperless-ngx/snippets/svg_logo.html",
+      "to": "src/documents/templates/paperless-ngx/snippets/svg_logo.html"
+    },
+    {
+      "from": "src/src/documents/templates/socialaccount/authentication_error.html",
+      "to": "src/documents/templates/socialaccount/authentication_error.html"
+    },
+    {
+      "from": "src/src/documents/templates/socialaccount/login.html",
+      "to": "src/documents/templates/socialaccount/login.html"
+    },
+    {
+      "from": "src/src/documents/templates/socialaccount/signup.html",
+      "to": "src/documents/templates/socialaccount/signup.html"
+    },
+    {
+      "from": "src/src/documents/templating/__init__.py",
+      "to": "src/documents/templating/__init__.py"
+    },
+    {
+      "from": "src/src/documents/templating/environment.py",
+      "to": "src/documents/templating/environment.py"
+    },
+    {
+      "from": "src/src/documents/templating/filepath.py",
+      "to": "src/documents/templating/filepath.py"
+    },
+    {
+      "from": "src/src/documents/templating/filters.py",
+      "to": "src/documents/templating/filters.py"
+    },
+    {
+      "from": "src/src/documents/templating/utils.py",
+      "to": "src/documents/templating/utils.py"
+    },
+    {
+      "from": "src/src/documents/templating/workflows.py",
+      "to": "src/documents/templating/workflows.py"
+    },
+    {
+      "from": "src/src/documents/tests/__init__.py",
+      "to": "src/documents/tests/__init__.py"
+    },
+    {
+      "from": "src/src/documents/tests/conftest.py",
+      "to": "src/documents/tests/conftest.py"
+    },
+    {
+      "from": "src/src/documents/tests/date_parsing/__init__.py",
+      "to": "src/documents/tests/date_parsing/__init__.py"
+    },
+    {
+      "from": "src/src/documents/tests/date_parsing/conftest.py",
+      "to": "src/documents/tests/date_parsing/conftest.py"
+    },
+    {
+      "from": "src/src/documents/tests/date_parsing/test_date_parser_plugin_loading.py",
+      "to": "src/documents/tests/date_parsing/test_date_parser_plugin_loading.py"
+    },
+    {
+      "from": "src/src/documents/tests/date_parsing/test_date_parsing.py",
+      "to": "src/documents/tests/date_parsing/test_date_parsing.py"
+    },
+    {
+      "from": "src/src/documents/tests/examples/no-text.png",
+      "to": "src/documents/tests/examples/no-text.png"
+    },
+    {
+      "from": "src/src/documents/tests/factories.py",
+      "to": "src/documents/tests/factories.py"
+    },
+    {
+      "from": "src/src/documents/tests/management/__init__.py",
+      "to": "src/documents/tests/management/__init__.py"
+    },
+    {
+      "from": "src/src/documents/tests/management/test_management_base_cmd.py",
+      "to": "src/documents/tests/management/test_management_base_cmd.py"
+    },
+    {
+      "from": "src/src/documents/tests/management/test_management_sanity_checker.py",
+      "to": "src/documents/tests/management/test_management_sanity_checker.py"
+    },
+    {
+      "from": "src/src/documents/tests/samples/barcodes/barcode-128-asn-too-large.pdf",
+      "to": "src/documents/tests/samples/barcodes/barcode-128-asn-too-large.pdf"
+    },
+    {
+      "from": "src/src/documents/tests/samples/barcodes/barcode-128-custom.pdf",
+      "to": "src/documents/tests/samples/barcodes/barcode-128-custom.pdf"
+    },
+    {
+      "from": "src/src/documents/tests/samples/barcodes/barcode-39-asn-123.pdf",
+      "to": "src/documents/tests/samples/barcodes/barcode-39-asn-123.pdf"
+    },
+    {
+      "from": "src/src/documents/tests/samples/barcodes/barcode-39-asn-custom-prefix.pdf",
+      "to": "src/documents/tests/samples/barcodes/barcode-39-asn-custom-prefix.pdf"
+    },
+    {
+      "from": "src/src/documents/tests/samples/barcodes/barcode-39-asn-invalid.pdf",
+      "to": "src/documents/tests/samples/barcodes/barcode-39-asn-invalid.pdf"
+    },
+    {
+      "from": "src/src/documents/tests/samples/barcodes/barcode-39-custom.pdf",
+      "to": "src/documents/tests/samples/barcodes/barcode-39-custom.pdf"
+    },
+    {
+      "from": "src/src/documents/tests/samples/barcodes/barcode-fax-image.pdf",
+      "to": "src/documents/tests/samples/barcodes/barcode-fax-image.pdf"
+    },
+    {
+      "from": "src/src/documents/tests/samples/barcodes/barcode-qr-asn-000123-upscale-dpi.pdf",
+      "to": "src/documents/tests/samples/barcodes/barcode-qr-asn-000123-upscale-dpi.pdf"
+    },
+    {
+      "from": "src/src/documents/tests/samples/barcodes/barcode-qr-custom.pdf",
+      "to": "src/documents/tests/samples/barcodes/barcode-qr-custom.pdf"
+    },
+    {
+      "from": "src/src/documents/tests/samples/barcodes/many-qr-codes.pdf",
+      "to": "src/documents/tests/samples/barcodes/many-qr-codes.pdf"
+    },
+    {
+      "from": "src/src/documents/tests/samples/barcodes/patch-code-t-double.pdf",
+      "to": "src/documents/tests/samples/barcodes/patch-code-t-double.pdf"
+    },
+    {
+      "from": "src/src/documents/tests/samples/barcodes/patch-code-t-middle-alpha.tiff",
+      "to": "src/documents/tests/samples/barcodes/patch-code-t-middle-alpha.tiff"
+    },
+    {
+      "from": "src/src/documents/tests/samples/barcodes/patch-code-t-middle-distorted.pdf",
+      "to": "src/documents/tests/samples/barcodes/patch-code-t-middle-distorted.pdf"
+    },
+    {
+      "from": "src/src/documents/tests/samples/barcodes/patch-code-t-middle-fuzzy.pdf",
+      "to": "src/documents/tests/samples/barcodes/patch-code-t-middle-fuzzy.pdf"
+    },
+    {
+      "from": "src/src/documents/tests/samples/barcodes/patch-code-t-middle-reverse.pdf",
+      "to": "src/documents/tests/samples/barcodes/patch-code-t-middle-reverse.pdf"
+    },
+    {
+      "from": "src/src/documents/tests/samples/barcodes/patch-code-t-middle-unreadable.pdf",
+      "to": "src/documents/tests/samples/barcodes/patch-code-t-middle-unreadable.pdf"
+    },
+    {
+      "from": "src/src/documents/tests/samples/barcodes/patch-code-t-middle.pdf",
+      "to": "src/documents/tests/samples/barcodes/patch-code-t-middle.pdf"
+    },
+    {
+      "from": "src/src/documents/tests/samples/barcodes/patch-code-t-middle.tiff",
+      "to": "src/documents/tests/samples/barcodes/patch-code-t-middle.tiff"
+    },
+    {
+      "from": "src/src/documents/tests/samples/barcodes/patch-code-t-qr.pdf",
+      "to": "src/documents/tests/samples/barcodes/patch-code-t-qr.pdf"
+    },
+    {
+      "from": "src/src/documents/tests/samples/barcodes/patch-code-t.pdf",
+      "to": "src/documents/tests/samples/barcodes/patch-code-t.pdf"
+    },
+    {
+      "from": "src/src/documents/tests/samples/barcodes/several-patcht-codes.pdf",
+      "to": "src/documents/tests/samples/barcodes/several-patcht-codes.pdf"
+    },
+    {
+      "from": "src/src/documents/tests/samples/barcodes/split-by-asn-1.pdf",
+      "to": "src/documents/tests/samples/barcodes/split-by-asn-1.pdf"
+    },
+    {
+      "from": "src/src/documents/tests/samples/barcodes/split-by-asn-2.pdf",
+      "to": "src/documents/tests/samples/barcodes/split-by-asn-2.pdf"
+    },
+    {
+      "from": "src/src/documents/tests/samples/barcodes/split-by-tag-basic.pdf",
+      "to": "src/documents/tests/samples/barcodes/split-by-tag-basic.pdf"
+    },
+    {
+      "from": "src/src/documents/tests/samples/barcodes/split-by-tag-mixed-asn.pdf",
+      "to": "src/documents/tests/samples/barcodes/split-by-tag-mixed-asn.pdf"
+    },
+    {
+      "from": "src/src/documents/tests/samples/barcodes/split-by-tag-multiple-per-page.pdf",
+      "to": "src/documents/tests/samples/barcodes/split-by-tag-multiple-per-page.pdf"
+    },
+    {
+      "from": "src/src/documents/tests/samples/content.txt",
+      "to": "src/documents/tests/samples/content.txt"
+    },
+    {
+      "from": "src/src/documents/tests/samples/documents/archive/0000001.pdf",
+      "to": "src/documents/tests/samples/documents/archive/0000001.pdf"
+    },
+    {
+      "from": "src/src/documents/tests/samples/documents/originals/0000001.pdf",
+      "to": "src/documents/tests/samples/documents/originals/0000001.pdf"
+    },
+    {
+      "from": "src/src/documents/tests/samples/documents/originals/0000002.pdf",
+      "to": "src/documents/tests/samples/documents/originals/0000002.pdf"
+    },
+    {
+      "from": "src/src/documents/tests/samples/documents/originals/0000003.pdf",
+      "to": "src/documents/tests/samples/documents/originals/0000003.pdf"
+    },
+    {
+      "from": "src/src/documents/tests/samples/documents/originals/0000004.pdf",
+      "to": "src/documents/tests/samples/documents/originals/0000004.pdf"
+    },
+    {
+      "from": "src/src/documents/tests/samples/documents/originals/0000005.pdf",
+      "to": "src/documents/tests/samples/documents/originals/0000005.pdf"
+    },
+    {
+      "from": "src/src/documents/tests/samples/documents/originals/0000006.pdf",
+      "to": "src/documents/tests/samples/documents/originals/0000006.pdf"
+    },
+    {
+      "from": "src/src/documents/tests/samples/documents/thumbnails/0000001.webp",
+      "to": "src/documents/tests/samples/documents/thumbnails/0000001.webp"
+    },
+    {
+      "from": "src/src/documents/tests/samples/documents/thumbnails/0000002.webp",
+      "to": "src/documents/tests/samples/documents/thumbnails/0000002.webp"
+    },
+    {
+      "from": "src/src/documents/tests/samples/documents/thumbnails/0000003.webp",
+      "to": "src/documents/tests/samples/documents/thumbnails/0000003.webp"
+    },
+    {
+      "from": "src/src/documents/tests/samples/documents/thumbnails/0000004.webp",
+      "to": "src/documents/tests/samples/documents/thumbnails/0000004.webp"
+    },
+    {
+      "from": "src/src/documents/tests/samples/double-sided-even.pdf",
+      "to": "src/documents/tests/samples/double-sided-even.pdf"
+    },
+    {
+      "from": "src/src/documents/tests/samples/double-sided-odd.pdf",
+      "to": "src/documents/tests/samples/double-sided-odd.pdf"
+    },
+    {
+      "from": "src/src/documents/tests/samples/eml_with_umlaut.eml",
+      "to": "src/documents/tests/samples/eml_with_umlaut.eml"
+    },
+    {
+      "from": "src/src/documents/tests/samples/invalid_pdf.pdf",
+      "to": "src/documents/tests/samples/invalid_pdf.pdf"
+    },
+    {
+      "from": "src/src/documents/tests/samples/password-is-test.pdf",
+      "to": "src/documents/tests/samples/password-is-test.pdf"
+    },
+    {
+      "from": "src/src/documents/tests/samples/preprocessed_content.txt",
+      "to": "src/documents/tests/samples/preprocessed_content.txt"
+    },
+    {
+      "from": "src/src/documents/tests/samples/preprocessed_content_advanced.txt",
+      "to": "src/documents/tests/samples/preprocessed_content_advanced.txt"
+    },
+    {
+      "from": "src/src/documents/tests/samples/simple-noalpha.png",
+      "to": "src/documents/tests/samples/simple-noalpha.png"
+    },
+    {
+      "from": "src/src/documents/tests/samples/simple.jpg",
+      "to": "src/documents/tests/samples/simple.jpg"
+    },
+    {
+      "from": "src/src/documents/tests/samples/simple.pdf",
+      "to": "src/documents/tests/samples/simple.pdf"
+    },
+    {
+      "from": "src/src/documents/tests/samples/simple.png",
+      "to": "src/documents/tests/samples/simple.png"
+    },
+    {
+      "from": "src/src/documents/tests/samples/simple.tiff",
+      "to": "src/documents/tests/samples/simple.tiff"
+    },
+    {
+      "from": "src/src/documents/tests/samples/simple.txt",
+      "to": "src/documents/tests/samples/simple.txt"
+    },
+    {
+      "from": "src/src/documents/tests/samples/simple.zip",
+      "to": "src/documents/tests/samples/simple.zip"
+    },
+    {
+      "from": "src/src/documents/tests/samples/test_with_bom.pdf",
+      "to": "src/documents/tests/samples/test_with_bom.pdf"
+    },
+    {
+      "from": "src/src/documents/tests/search/__init__.py",
+      "to": "src/documents/tests/search/__init__.py"
+    },
+    {
+      "from": "src/src/documents/tests/search/conftest.py",
+      "to": "src/documents/tests/search/conftest.py"
+    },
+    {
+      "from": "src/src/documents/tests/search/test_backend.py",
+      "to": "src/documents/tests/search/test_backend.py"
+    },
+    {
+      "from": "src/src/documents/tests/search/test_migration_fulltext_query_field_prefixes.py",
+      "to": "src/documents/tests/search/test_migration_fulltext_query_field_prefixes.py"
+    },
+    {
+      "from": "src/src/documents/tests/search/test_query.py",
+      "to": "src/documents/tests/search/test_query.py"
+    },
+    {
+      "from": "src/src/documents/tests/search/test_schema.py",
+      "to": "src/documents/tests/search/test_schema.py"
+    },
+    {
+      "from": "src/src/documents/tests/search/test_tokenizer.py",
+      "to": "src/documents/tests/search/test_tokenizer.py"
+    },
+    {
+      "from": "src/src/documents/tests/test_admin.py",
+      "to": "src/documents/tests/test_admin.py"
+    },
+    {
+      "from": "src/src/documents/tests/test_api_app_config.py",
+      "to": "src/documents/tests/test_api_app_config.py"
+    },
+    {
+      "from": "src/src/documents/tests/test_api_bulk_download.py",
+      "to": "src/documents/tests/test_api_bulk_download.py"
+    },
+    {
+      "from": "src/src/documents/tests/test_api_bulk_edit.py",
+      "to": "src/documents/tests/test_api_bulk_edit.py"
+    },
+    {
+      "from": "src/src/documents/tests/test_api_custom_fields.py",
+      "to": "src/documents/tests/test_api_custom_fields.py"
+    },
+    {
+      "from": "src/src/documents/tests/test_api_document_versions.py",
+      "to": "src/documents/tests/test_api_document_versions.py"
+    },
+    {
+      "from": "src/src/documents/tests/test_api_documents.py",
+      "to": "src/documents/tests/test_api_documents.py"
+    },
+    {
+      "from": "src/src/documents/tests/test_api_email.py",
+      "to": "src/documents/tests/test_api_email.py"
+    },
+    {
+      "from": "src/src/documents/tests/test_api_filter_by_custom_fields.py",
+      "to": "src/documents/tests/test_api_filter_by_custom_fields.py"
+    },
+    {
+      "from": "src/src/documents/tests/test_api_objects.py",
+      "to": "src/documents/tests/test_api_objects.py"
+    },
+    {
+      "from": "src/src/documents/tests/test_api_permissions.py",
+      "to": "src/documents/tests/test_api_permissions.py"
+    },
+    {
+      "from": "src/src/documents/tests/test_api_profile.py",
+      "to": "src/documents/tests/test_api_profile.py"
+    },
+    {
+      "from": "src/src/documents/tests/test_api_remote_version.py",
+      "to": "src/documents/tests/test_api_remote_version.py"
+    },
+    {
+      "from": "src/src/documents/tests/test_api_schema.py",
+      "to": "src/documents/tests/test_api_schema.py"
+    },
+    {
+      "from": "src/src/documents/tests/test_api_search.py",
+      "to": "src/documents/tests/test_api_search.py"
+    },
+    {
+      "from": "src/src/documents/tests/test_api_status.py",
+      "to": "src/documents/tests/test_api_status.py"
+    },
+    {
+      "from": "src/src/documents/tests/test_api_tasks.py",
+      "to": "src/documents/tests/test_api_tasks.py"
+    },
+    {
+      "from": "src/src/documents/tests/test_api_trash.py",
+      "to": "src/documents/tests/test_api_trash.py"
+    },
+    {
+      "from": "src/src/documents/tests/test_api_uisettings.py",
+      "to": "src/documents/tests/test_api_uisettings.py"
+    },
+    {
+      "from": "src/src/documents/tests/test_api_workflows.py",
+      "to": "src/documents/tests/test_api_workflows.py"
+    },
+    {
+      "from": "src/src/documents/tests/test_barcodes.py",
+      "to": "src/documents/tests/test_barcodes.py"
+    },
+    {
+      "from": "src/src/documents/tests/test_bulk_edit.py",
+      "to": "src/documents/tests/test_bulk_edit.py"
+    },
+    {
+      "from": "src/src/documents/tests/test_caching.py",
+      "to": "src/documents/tests/test_caching.py"
+    },
+    {
+      "from": "src/src/documents/tests/test_checks.py",
+      "to": "src/documents/tests/test_checks.py"
+    },
+    {
+      "from": "src/src/documents/tests/test_classifier.py",
+      "to": "src/documents/tests/test_classifier.py"
+    },
+    {
+      "from": "src/src/documents/tests/test_consumer.py",
+      "to": "src/documents/tests/test_consumer.py"
+    },
+    {
+      "from": "src/src/documents/tests/test_consumer_archive.py",
+      "to": "src/documents/tests/test_consumer_archive.py"
+    },
+    {
+      "from": "src/src/documents/tests/test_document_model.py",
+      "to": "src/documents/tests/test_document_model.py"
+    },
+    {
+      "from": "src/src/documents/tests/test_double_sided.py",
+      "to": "src/documents/tests/test_double_sided.py"
+    },
+    {
+      "from": "src/src/documents/tests/test_file_handling.py",
+      "to": "src/documents/tests/test_file_handling.py"
+    },
+    {
+      "from": "src/src/documents/tests/test_filters.py",
+      "to": "src/documents/tests/test_filters.py"
+    },
+    {
+      "from": "src/src/documents/tests/test_management.py",
+      "to": "src/documents/tests/test_management.py"
+    },
+    {
+      "from": "src/src/documents/tests/test_management_consumer.py",
+      "to": "src/documents/tests/test_management_consumer.py"
+    },
+    {
+      "from": "src/src/documents/tests/test_management_exporter.py",
+      "to": "src/documents/tests/test_management_exporter.py"
+    },
+    {
+      "from": "src/src/documents/tests/test_management_fuzzy.py",
+      "to": "src/documents/tests/test_management_fuzzy.py"
+    },
+    {
+      "from": "src/src/documents/tests/test_management_importer.py",
+      "to": "src/documents/tests/test_management_importer.py"
+    },
+    {
+      "from": "src/src/documents/tests/test_management_retagger.py",
+      "to": "src/documents/tests/test_management_retagger.py"
+    },
+    {
+      "from": "src/src/documents/tests/test_management_superuser.py",
+      "to": "src/documents/tests/test_management_superuser.py"
+    },
+    {
+      "from": "src/src/documents/tests/test_management_thumbnails.py",
+      "to": "src/documents/tests/test_management_thumbnails.py"
+    },
+    {
+      "from": "src/src/documents/tests/test_matchables.py",
+      "to": "src/documents/tests/test_matchables.py"
+    },
+    {
+      "from": "src/src/documents/tests/test_migration_saved_view_visibility.py",
+      "to": "src/documents/tests/test_migration_saved_view_visibility.py"
+    },
+    {
+      "from": "src/src/documents/tests/test_migration_sha256_checksums.py",
+      "to": "src/documents/tests/test_migration_sha256_checksums.py"
+    },
+    {
+      "from": "src/src/documents/tests/test_migration_share_link_bundle.py",
+      "to": "src/documents/tests/test_migration_share_link_bundle.py"
+    },
+    {
+      "from": "src/src/documents/tests/test_models.py",
+      "to": "src/documents/tests/test_models.py"
+    },
+    {
+      "from": "src/src/documents/tests/test_parsers.py",
+      "to": "src/documents/tests/test_parsers.py"
+    },
+    {
+      "from": "src/src/documents/tests/test_regex.py",
+      "to": "src/documents/tests/test_regex.py"
+    },
+    {
+      "from": "src/src/documents/tests/test_sanity_check.py",
+      "to": "src/documents/tests/test_sanity_check.py"
+    },
+    {
+      "from": "src/src/documents/tests/test_share_link_bundles.py",
+      "to": "src/documents/tests/test_share_link_bundles.py"
+    },
+    {
+      "from": "src/src/documents/tests/test_tag_hierarchy.py",
+      "to": "src/documents/tests/test_tag_hierarchy.py"
+    },
+    {
+      "from": "src/src/documents/tests/test_task_signals.py",
+      "to": "src/documents/tests/test_task_signals.py"
+    },
+    {
+      "from": "src/src/documents/tests/test_tasks.py",
+      "to": "src/documents/tests/test_tasks.py"
+    },
+    {
+      "from": "src/src/documents/tests/test_version_conditionals.py",
+      "to": "src/documents/tests/test_version_conditionals.py"
+    },
+    {
+      "from": "src/src/documents/tests/test_views.py",
+      "to": "src/documents/tests/test_views.py"
+    },
+    {
+      "from": "src/src/documents/tests/test_workflows.py",
+      "to": "src/documents/tests/test_workflows.py"
+    },
+    {
+      "from": "src/src/documents/tests/utils.py",
+      "to": "src/documents/tests/utils.py"
+    },
+    {
+      "from": "src/src/documents/utils.py",
+      "to": "src/documents/utils.py"
+    },
+    {
+      "from": "src/src/documents/validators.py",
+      "to": "src/documents/validators.py"
+    },
+    {
+      "from": "src/src/documents/versioning.py",
+      "to": "src/documents/versioning.py"
+    },
+    {
+      "from": "src/src/documents/views.py",
+      "to": "src/documents/views.py"
+    },
+    {
+      "from": "src/src/documents/workflows/__init__.py",
+      "to": "src/documents/workflows/__init__.py"
+    },
+    {
+      "from": "src/src/documents/workflows/actions.py",
+      "to": "src/documents/workflows/actions.py"
+    },
+    {
+      "from": "src/src/documents/workflows/mutations.py",
+      "to": "src/documents/workflows/mutations.py"
+    },
+    {
+      "from": "src/src/documents/workflows/utils.py",
+      "to": "src/documents/workflows/utils.py"
+    },
+    {
+      "from": "src/src/documents/workflows/webhooks.py",
+      "to": "src/documents/workflows/webhooks.py"
+    }
+  ],
+  "env_required": [
+    "AUDIT_LOG_ENABLED",
+    "NLTK_LANGUAGE",
+    "NLTK_ENABLED",
+    "MODEL_FILE",
+    "CACHALOT_TIMEOUT",
+    "FILENAME_FORMAT",
+    "NUMBER_OF_SUGGESTED_DATES",
+    "barcode_enable_tiff_support",
+    "barcode_enable_asn",
+    "barcodes_enabled",
+    "barcode_enable_tag",
+    "barcode_string",
+    "barcode_asn_prefix",
+    "barcode_tag_mapping"
+  ]
+}

@@ -1,0 +1,241 @@
+apiVersion: capsule.dev/v0.1
+kind: Capsule
+name: pls-document-management
+version: 0.1.0
+type: subsystem
+purpose:
+  summary: 'Manages the core logic for storing, processing, and organizing documents,
+    including OCR, search, and workflow automation.
+
+    '
+  owns:
+  - 'Django Models: Correspondent, CustomField, CustomFieldInstance, Document, DocumentType,
+    Note, PaperlessTask, SavedView, SavedViewFilterRule, ShareLink, ShareLinkBundle,
+    StoragePath, Tag'
+  - 'Django Admin Interfaces: CorrespondentAdmin, TagAdmin, DocumentTypeAdmin, DocumentAdmin'
+  - 'Django AppConfig: DocumentsConfig'
+  - 'Core Document Processing Logic: BarcodePlugin, BulkArchiveStrategy (and subclasses),
+    DocumentClassifier'
+  - 'Celery Tasks: restore_archive_serial_numbers_task, bulk_update_documents, consume_file,
+    update_document_content_maybe_archive_file (and other bulk edit tasks implied
+    by documents.bulk_edit.py), update_document_parent_tags'
+  - 'Signal Handlers: add_inbox_tags, add_or_update_document_in_llm_index, add_to_index,
+    run_workflows_added, run_workflows_updated, send_websocket_document_updated, set_correspondent,
+    set_document_type, set_storage_path, set_tags'
+  - 'Utility Functions: convert_from_tiff_to_pdf, copy_basic_file_stats, copy_file_with_basic_stats,
+    maybe_override_pixel_limit, safe_regex_match, safe_regex_sub, get_root_document,
+    get_latest_version_for_root'
+  - 'Caching Mechanisms: LRUCache, StoredLRUCache, MetadataCacheData, SuggestionCacheData'
+  - 'Django Checks: parser_check, filename_format_check'
+  - 'Data Models: ConsumableDocument, DocumentMetadataOverrides, DocumentSource, Barcode'
+  does_not_own:
+  - 'Django Core Framework: settings, AppConfig, gettext_lazy, transaction, Q, cache,
+    caches, Error, Warning, register, User (from django.conf, django.apps, django.utils.translation,
+    django.db, django.core.cache, django.core.checks, django.contrib.auth.models)'
+  - 'Django Admin Extensions: GuardedModelAdmin (from guardian.admin), TreeNodeModelAdmin
+    (from treenode.admin)'
+  - 'Audit Logging: LogEntryAdmin, LogEntry (from auditlog.admin, auditlog.models)'
+  - 'Celery Task Runner: chord, group, shared_task (from celery)'
+  - 'External Python Libraries: pdf2image, pikepdf, Pillow (PIL.Image), regex, numpy,
+    NLTK'
+  - 'Paperless Application Configuration: BarcodeConfig (from paperless.config)'
+  - 'Paperless Parser Registry: get_parser_registry (from paperless.parsers.registry)'
+  - 'Search Backend Interface: get_backend (from documents.search)'
+  - 'Plugin System Base Classes: ConsumeTaskPlugin, ProgressManager, ProgressStatusOptions
+    (from documents.plugins.base, documents.plugins.helpers)'
+interfaces:
+  provides:
+  - kind: library
+    name: DocumentClassifier
+    description: Provides machine learning capabilities for document classification,
+      tag, correspondent, document type, and storage path suggestions.
+  - kind: library
+    name: BarcodePlugin
+    description: Provides document consumption plugin for barcode detection and processing
+      (separation, ASN, tags).
+  - kind: library
+    name: BulkArchiveStrategy
+    description: Provides strategies for bulk downloading documents (originals, archives,
+      or both) with filename management.
+  - kind: cli
+    name: parser_check
+    description: Django management command check to ensure document parsers are available.
+  - kind: cli
+    name: filename_format_check
+    description: Django management command check for filename format string syntax.
+  - kind: event
+    name: document_consumption_finished
+    description: Signal emitted when a document has completed the consumption process.
+  - kind: event
+    name: document_updated
+    description: Signal emitted when a document's metadata or content has been updated.
+  - kind: http_api
+    name: /api/documents/{pk}/suggestions/
+    description: API endpoint for retrieving document classification suggestions,
+      with ETag and Last-Modified caching.
+  - kind: http_api
+    name: /api/documents/{pk}/metadata/
+    description: API endpoint for retrieving document metadata, with ETag and Last-Modified
+      caching.
+  - kind: http_api
+    name: /api/documents/{pk}/preview/
+    description: API endpoint for retrieving document previews, with ETag and Last-Modified
+      caching.
+  - kind: http_api
+    name: /api/documents/{pk}/thumbnail/
+    description: API endpoint for retrieving document thumbnails, with Last-Modified
+      caching.
+  - kind: library
+    name: LRUCache
+    description: Provides a basic in-memory Least Recently Used cache implementation.
+  - kind: library
+    name: StoredLRUCache
+    description: Provides an LRU cache that can persist its state to a Django cache
+      backend.
+  requires:
+  - kind: library
+    name: Django Core
+    from_capsule: pls-application-platform
+    description: Core Django framework components including settings, apps, translation,
+      database, and caching.
+  - kind: library
+    name: Django Admin
+    from_capsule: pls-application-platform
+    description: Django's administrative interface for managing models.
+  - kind: library
+    name: Celery
+    from_capsule: pls-application-platform
+    description: Distributed task queue for background processing (e.g., bulk edits,
+      consumption).
+  - kind: library
+    name: Audit Log
+    from_capsule: pls-application-platform
+    description: Integration with the audit logging system for tracking model changes.
+  - kind: library
+    name: Guardian
+    from_capsule: pls-application-platform
+    description: Object-level permissions for Django models.
+  - kind: library
+    name: Treenode
+    from_capsule: pls-application-platform
+    description: Tree structure management for Django models (e.g., Tags).
+  - kind: library
+    name: Paperless Configuration
+    from_capsule: pls-application-platform
+    description: Application-wide configuration settings, including barcode configuration.
+  - kind: library
+    name: Paperless Parsers
+    from_capsule: pls-application-platform
+    description: Registry and interface for document parsing services.
+  - kind: service
+    name: Search Backend
+    from_capsule: pls-application-platform
+    description: Pluggable search backend for indexing and querying document content.
+  - kind: library
+    name: LLM Indexing
+    from_capsule: pls-ai-integration
+    description: Integration with the AI system for adding/updating documents in the
+      LLM index.
+  - kind: library
+    name: Internationalization (i18n)
+    from_capsule: pls-i18n
+    description: Provides translation utilities for user-facing strings.
+  - kind: library
+    name: pdf2image
+    description: External library for converting PDF documents to images.
+  - kind: library
+    name: pikepdf
+    description: External library for PDF manipulation.
+  - kind: library
+    name: Pillow (PIL)
+    description: External library for image processing.
+  - kind: library
+    name: regex
+    description: External library for advanced regular expression matching.
+  - kind: library
+    name: numpy
+    description: External library for numerical operations, used by the document classifier.
+  - kind: library
+    name: NLTK
+    description: Natural Language Toolkit for text processing, used by the document
+      classifier.
+dependencies:
+  capsules:
+  - name: pls-application-platform
+    version: '>=0.1.0'
+  - name: pls-ai-integration
+    version: '>=0.1.0'
+  - name: pls-i18n
+    version: '>=0.1.0'
+agent:
+  summary_for_ai: 'This capsule, `pls-document-management`, is the core of the document
+    management system. It owns all primary document-related models (Document, Tag,
+    Correspondent, DocumentType, StoragePath, etc.) and their administrative interfaces.
+    It provides the central logic for document consumption, including barcode processing,
+    file conversions (PDF/TIFF), and versioning. It integrates a machine learning
+    classifier for automated tagging, correspondent, document type, and storage path
+    suggestions. It also handles bulk document operations, manages document-related
+    Celery tasks, and defines signals for document lifecycle events. This capsule
+    is responsible for the integrity and organization of all documents within the
+    system.
+
+    '
+  avoid:
+  - Modifying the core `Document` model or its related models (e.g., `Tag`, `Correspondent`,
+    `DocumentType`, `StoragePath`) without careful consideration of database migrations
+    and potential impact on document integrity and existing data.
+  - Changing the logic for `DocumentClassifier` training, loading, or prediction,
+    as this directly affects automated document processing and suggestions.
+  - Altering the barcode processing logic in `documents/barcodes.py` or the `BarcodeConfig`
+    settings, as this can break document separation, ASN assignment, and tag application.
+  - Modifying the `documents.search.get_backend()` interface or its integration points,
+    as this would impact the system's ability to index and search documents.
+  - Introducing breaking changes to the `document_consumption_finished` or `document_updated`
+    signals, as many other parts of the system rely on these events.
+  - Changing the `FILENAME_FORMAT` or `NUMBER_OF_SUGGESTED_DATES` settings without
+    updating the corresponding validation or caching logic.
+verification:
+  invariants:
+  - Every `Document` must have a valid `checksum` corresponding to its `source_path`.
+  - If an archived version exists, its `archive_checksum` must be valid and correspond
+    to `archive_path`.
+  - Archive Serial Numbers (`archive_serial_number`) must be unique across all documents
+    if assigned.
+  - The `DocumentClassifier` model file (`settings.MODEL_FILE`) must be consistent
+    with its `FORMAT_VERSION` and HMAC signature to ensure reliable classification.
+  - Document versions (`root_document_id`) must maintain a consistent lineage, with
+    `get_latest_version_for_root` always returning the most recent version.
+  - Document files (original and archive) must exist at their specified `source_path`
+    and `archive_path` respectively.
+  - All registered parsers must be available at runtime, as checked by `parser_check`.
+x-reuse:
+  notes: 'To reuse this capsule, a consumer would need to:
+
+    1.  **Configure Django Settings**: Replace or define `settings.AUDIT_LOG_ENABLED`,
+    `settings.NLTK_LANGUAGE`, `settings.NLTK_ENABLED`, `settings.MODEL_FILE` (path
+    to classifier model), `settings.CACHALOT_TIMEOUT`, `settings.FILENAME_FORMAT`,
+    `settings.NUMBER_OF_SUGGESTED_DATES`.
+
+    2.  **Barcode Configuration**: Adjust `paperless.config.BarcodeConfig` values
+    (e.g., `barcode_enable_tiff_support`, `barcode_enable_asn`, `barcodes_enabled`,
+    `barcode_enable_tag`, `barcode_string`, `barcode_asn_prefix`, `barcode_tag_mapping`)
+    to match desired barcode processing rules.
+
+    3.  **Search Backend Integration**: Provide an implementation for `documents.search.get_backend()`
+    that integrates with a chosen search solution (e.g., Elasticsearch, Solr, MeiliSearch).
+
+    4.  **LLM Integration**: If `add_or_update_document_in_llm_index` is used, ensure
+    the `pls-ai-integration` capsule or an equivalent LLM indexing service is correctly
+    configured and accessible.
+
+    5.  **Caching Backend**: Ensure a Django cache backend is configured for `caches[''read-cache'']`
+    and that cache keys like `CLASSIFIER_VERSION_KEY`, `CLASSIFIER_HASH_KEY`, `CLASSIFIER_MODIFIED_KEY`,
+    and `get_thumbnail_modified_key` are managed appropriately.
+
+    6.  **External Libraries**: Ensure `pdf2image`, `pikepdf`, `Pillow`, `regex`,
+    `numpy`, and `NLTK` (if enabled) are installed and configured in the deployment
+    environment.
+
+    '
+x-reconstruct:
+  install: install.json

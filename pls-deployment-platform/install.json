@@ -1,0 +1,596 @@
+{
+  "$schema": "https://capsule-registry.pages.dev/schemas/install.v1.json",
+  "files": [
+    {
+      "from": "src/docker/compose/.env",
+      "to": "docker/compose/.env"
+    },
+    {
+      "from": "src/docker/compose/docker-compose.ci-test.yml",
+      "to": "docker/compose/docker-compose.ci-test.yml"
+    },
+    {
+      "from": "src/docker/compose/docker-compose.env",
+      "to": "docker/compose/docker-compose.env"
+    },
+    {
+      "from": "src/docker/compose/docker-compose.mariadb-tika.yml",
+      "to": "docker/compose/docker-compose.mariadb-tika.yml"
+    },
+    {
+      "from": "src/docker/compose/docker-compose.mariadb.yml",
+      "to": "docker/compose/docker-compose.mariadb.yml"
+    },
+    {
+      "from": "src/docker/compose/docker-compose.portainer.yml",
+      "to": "docker/compose/docker-compose.portainer.yml"
+    },
+    {
+      "from": "src/docker/compose/docker-compose.postgres-tika.yml",
+      "to": "docker/compose/docker-compose.postgres-tika.yml"
+    },
+    {
+      "from": "src/docker/compose/docker-compose.postgres.yml",
+      "to": "docker/compose/docker-compose.postgres.yml"
+    },
+    {
+      "from": "src/docker/compose/docker-compose.sqlite-tika.yml",
+      "to": "docker/compose/docker-compose.sqlite-tika.yml"
+    },
+    {
+      "from": "src/docker/compose/docker-compose.sqlite.yml",
+      "to": "docker/compose/docker-compose.sqlite.yml"
+    },
+    {
+      "from": "src/docker/compose/test-nginx.conf",
+      "to": "docker/compose/test-nginx.conf"
+    },
+    {
+      "from": "src/docker/init-flow.drawio.png",
+      "to": "docker/init-flow.drawio.png"
+    },
+    {
+      "from": "src/docker/install_management_commands.sh",
+      "to": "docker/install_management_commands.sh"
+    },
+    {
+      "from": "src/docker/management_script.sh",
+      "to": "docker/management_script.sh"
+    },
+    {
+      "from": "src/docker/rootfs/etc/ImageMagick-6/paperless-policy.xml",
+      "to": "docker/rootfs/etc/ImageMagick-6/paperless-policy.xml"
+    },
+    {
+      "from": "src/docker/rootfs/etc/s6-overlay/s6-rc.d/init-complete/dependencies.d/init-custom-init",
+      "to": "docker/rootfs/etc/s6-overlay/s6-rc.d/init-complete/dependencies.d/init-custom-init"
+    },
+    {
+      "from": "src/docker/rootfs/etc/s6-overlay/s6-rc.d/init-complete/dependencies.d/init-env-file",
+      "to": "docker/rootfs/etc/s6-overlay/s6-rc.d/init-complete/dependencies.d/init-env-file"
+    },
+    {
+      "from": "src/docker/rootfs/etc/s6-overlay/s6-rc.d/init-complete/dependencies.d/init-folders",
+      "to": "docker/rootfs/etc/s6-overlay/s6-rc.d/init-complete/dependencies.d/init-folders"
+    },
+    {
+      "from": "src/docker/rootfs/etc/s6-overlay/s6-rc.d/init-complete/dependencies.d/init-migrations",
+      "to": "docker/rootfs/etc/s6-overlay/s6-rc.d/init-complete/dependencies.d/init-migrations"
+    },
+    {
+      "from": "src/docker/rootfs/etc/s6-overlay/s6-rc.d/init-complete/dependencies.d/init-modify-user",
+      "to": "docker/rootfs/etc/s6-overlay/s6-rc.d/init-complete/dependencies.d/init-modify-user"
+    },
+    {
+      "from": "src/docker/rootfs/etc/s6-overlay/s6-rc.d/init-complete/dependencies.d/init-search-index",
+      "to": "docker/rootfs/etc/s6-overlay/s6-rc.d/init-complete/dependencies.d/init-search-index"
+    },
+    {
+      "from": "src/docker/rootfs/etc/s6-overlay/s6-rc.d/init-complete/dependencies.d/init-start",
+      "to": "docker/rootfs/etc/s6-overlay/s6-rc.d/init-complete/dependencies.d/init-start"
+    },
+    {
+      "from": "src/docker/rootfs/etc/s6-overlay/s6-rc.d/init-complete/dependencies.d/init-superuser",
+      "to": "docker/rootfs/etc/s6-overlay/s6-rc.d/init-complete/dependencies.d/init-superuser"
+    },
+    {
+      "from": "src/docker/rootfs/etc/s6-overlay/s6-rc.d/init-complete/dependencies.d/init-system-checks",
+      "to": "docker/rootfs/etc/s6-overlay/s6-rc.d/init-complete/dependencies.d/init-system-checks"
+    },
+    {
+      "from": "src/docker/rootfs/etc/s6-overlay/s6-rc.d/init-complete/dependencies.d/init-tesseract-langs",
+      "to": "docker/rootfs/etc/s6-overlay/s6-rc.d/init-complete/dependencies.d/init-tesseract-langs"
+    },
+    {
+      "from": "src/docker/rootfs/etc/s6-overlay/s6-rc.d/init-complete/dependencies.d/init-wait-for-db",
+      "to": "docker/rootfs/etc/s6-overlay/s6-rc.d/init-complete/dependencies.d/init-wait-for-db"
+    },
+    {
+      "from": "src/docker/rootfs/etc/s6-overlay/s6-rc.d/init-complete/dependencies.d/init-wait-for-redis",
+      "to": "docker/rootfs/etc/s6-overlay/s6-rc.d/init-complete/dependencies.d/init-wait-for-redis"
+    },
+    {
+      "from": "src/docker/rootfs/etc/s6-overlay/s6-rc.d/init-complete/run",
+      "to": "docker/rootfs/etc/s6-overlay/s6-rc.d/init-complete/run"
+    },
+    {
+      "from": "src/docker/rootfs/etc/s6-overlay/s6-rc.d/init-complete/type",
+      "to": "docker/rootfs/etc/s6-overlay/s6-rc.d/init-complete/type"
+    },
+    {
+      "from": "src/docker/rootfs/etc/s6-overlay/s6-rc.d/init-complete/up",
+      "to": "docker/rootfs/etc/s6-overlay/s6-rc.d/init-complete/up"
+    },
+    {
+      "from": "src/docker/rootfs/etc/s6-overlay/s6-rc.d/init-custom-init/dependencies.d/init-search-index",
+      "to": "docker/rootfs/etc/s6-overlay/s6-rc.d/init-custom-init/dependencies.d/init-search-index"
+    },
+    {
+      "from": "src/docker/rootfs/etc/s6-overlay/s6-rc.d/init-custom-init/dependencies.d/init-system-checks",
+      "to": "docker/rootfs/etc/s6-overlay/s6-rc.d/init-custom-init/dependencies.d/init-system-checks"
+    },
+    {
+      "from": "src/docker/rootfs/etc/s6-overlay/s6-rc.d/init-custom-init/dependencies.d/init-tesseract-langs",
+      "to": "docker/rootfs/etc/s6-overlay/s6-rc.d/init-custom-init/dependencies.d/init-tesseract-langs"
+    },
+    {
+      "from": "src/docker/rootfs/etc/s6-overlay/s6-rc.d/init-custom-init/dependencies.d/init-wait-for-db",
+      "to": "docker/rootfs/etc/s6-overlay/s6-rc.d/init-custom-init/dependencies.d/init-wait-for-db"
+    },
+    {
+      "from": "src/docker/rootfs/etc/s6-overlay/s6-rc.d/init-custom-init/dependencies.d/init-wait-for-redis",
+      "to": "docker/rootfs/etc/s6-overlay/s6-rc.d/init-custom-init/dependencies.d/init-wait-for-redis"
+    },
+    {
+      "from": "src/docker/rootfs/etc/s6-overlay/s6-rc.d/init-custom-init/run",
+      "to": "docker/rootfs/etc/s6-overlay/s6-rc.d/init-custom-init/run"
+    },
+    {
+      "from": "src/docker/rootfs/etc/s6-overlay/s6-rc.d/init-custom-init/type",
+      "to": "docker/rootfs/etc/s6-overlay/s6-rc.d/init-custom-init/type"
+    },
+    {
+      "from": "src/docker/rootfs/etc/s6-overlay/s6-rc.d/init-custom-init/up",
+      "to": "docker/rootfs/etc/s6-overlay/s6-rc.d/init-custom-init/up"
+    },
+    {
+      "from": "src/docker/rootfs/etc/s6-overlay/s6-rc.d/init-env-file/dependencies.d/init-start",
+      "to": "docker/rootfs/etc/s6-overlay/s6-rc.d/init-env-file/dependencies.d/init-start"
+    },
+    {
+      "from": "src/docker/rootfs/etc/s6-overlay/s6-rc.d/init-env-file/run",
+      "to": "docker/rootfs/etc/s6-overlay/s6-rc.d/init-env-file/run"
+    },
+    {
+      "from": "src/docker/rootfs/etc/s6-overlay/s6-rc.d/init-env-file/type",
+      "to": "docker/rootfs/etc/s6-overlay/s6-rc.d/init-env-file/type"
+    },
+    {
+      "from": "src/docker/rootfs/etc/s6-overlay/s6-rc.d/init-env-file/up",
+      "to": "docker/rootfs/etc/s6-overlay/s6-rc.d/init-env-file/up"
+    },
+    {
+      "from": "src/docker/rootfs/etc/s6-overlay/s6-rc.d/init-folders/dependencies.d/init-modify-user",
+      "to": "docker/rootfs/etc/s6-overlay/s6-rc.d/init-folders/dependencies.d/init-modify-user"
+    },
+    {
+      "from": "src/docker/rootfs/etc/s6-overlay/s6-rc.d/init-folders/run",
+      "to": "docker/rootfs/etc/s6-overlay/s6-rc.d/init-folders/run"
+    },
+    {
+      "from": "src/docker/rootfs/etc/s6-overlay/s6-rc.d/init-folders/type",
+      "to": "docker/rootfs/etc/s6-overlay/s6-rc.d/init-folders/type"
+    },
+    {
+      "from": "src/docker/rootfs/etc/s6-overlay/s6-rc.d/init-folders/up",
+      "to": "docker/rootfs/etc/s6-overlay/s6-rc.d/init-folders/up"
+    },
+    {
+      "from": "src/docker/rootfs/etc/s6-overlay/s6-rc.d/init-migrations/dependencies.d/init-folders",
+      "to": "docker/rootfs/etc/s6-overlay/s6-rc.d/init-migrations/dependencies.d/init-folders"
+    },
+    {
+      "from": "src/docker/rootfs/etc/s6-overlay/s6-rc.d/init-migrations/dependencies.d/init-wait-for-db",
+      "to": "docker/rootfs/etc/s6-overlay/s6-rc.d/init-migrations/dependencies.d/init-wait-for-db"
+    },
+    {
+      "from": "src/docker/rootfs/etc/s6-overlay/s6-rc.d/init-migrations/run",
+      "to": "docker/rootfs/etc/s6-overlay/s6-rc.d/init-migrations/run"
+    },
+    {
+      "from": "src/docker/rootfs/etc/s6-overlay/s6-rc.d/init-migrations/type",
+      "to": "docker/rootfs/etc/s6-overlay/s6-rc.d/init-migrations/type"
+    },
+    {
+      "from": "src/docker/rootfs/etc/s6-overlay/s6-rc.d/init-migrations/up",
+      "to": "docker/rootfs/etc/s6-overlay/s6-rc.d/init-migrations/up"
+    },
+    {
+      "from": "src/docker/rootfs/etc/s6-overlay/s6-rc.d/init-modify-user/dependencies.d/init-env-file",
+      "to": "docker/rootfs/etc/s6-overlay/s6-rc.d/init-modify-user/dependencies.d/init-env-file"
+    },
+    {
+      "from": "src/docker/rootfs/etc/s6-overlay/s6-rc.d/init-modify-user/run",
+      "to": "docker/rootfs/etc/s6-overlay/s6-rc.d/init-modify-user/run"
+    },
+    {
+      "from": "src/docker/rootfs/etc/s6-overlay/s6-rc.d/init-modify-user/type",
+      "to": "docker/rootfs/etc/s6-overlay/s6-rc.d/init-modify-user/type"
+    },
+    {
+      "from": "src/docker/rootfs/etc/s6-overlay/s6-rc.d/init-modify-user/up",
+      "to": "docker/rootfs/etc/s6-overlay/s6-rc.d/init-modify-user/up"
+    },
+    {
+      "from": "src/docker/rootfs/etc/s6-overlay/s6-rc.d/init-search-index/dependencies.d/init-migrations",
+      "to": "docker/rootfs/etc/s6-overlay/s6-rc.d/init-search-index/dependencies.d/init-migrations"
+    },
+    {
+      "from": "src/docker/rootfs/etc/s6-overlay/s6-rc.d/init-search-index/run",
+      "to": "docker/rootfs/etc/s6-overlay/s6-rc.d/init-search-index/run"
+    },
+    {
+      "from": "src/docker/rootfs/etc/s6-overlay/s6-rc.d/init-search-index/type",
+      "to": "docker/rootfs/etc/s6-overlay/s6-rc.d/init-search-index/type"
+    },
+    {
+      "from": "src/docker/rootfs/etc/s6-overlay/s6-rc.d/init-search-index/up",
+      "to": "docker/rootfs/etc/s6-overlay/s6-rc.d/init-search-index/up"
+    },
+    {
+      "from": "src/docker/rootfs/etc/s6-overlay/s6-rc.d/init-start/dependencies.d/base",
+      "to": "docker/rootfs/etc/s6-overlay/s6-rc.d/init-start/dependencies.d/base"
+    },
+    {
+      "from": "src/docker/rootfs/etc/s6-overlay/s6-rc.d/init-start/run",
+      "to": "docker/rootfs/etc/s6-overlay/s6-rc.d/init-start/run"
+    },
+    {
+      "from": "src/docker/rootfs/etc/s6-overlay/s6-rc.d/init-start/type",
+      "to": "docker/rootfs/etc/s6-overlay/s6-rc.d/init-start/type"
+    },
+    {
+      "from": "src/docker/rootfs/etc/s6-overlay/s6-rc.d/init-start/up",
+      "to": "docker/rootfs/etc/s6-overlay/s6-rc.d/init-start/up"
+    },
+    {
+      "from": "src/docker/rootfs/etc/s6-overlay/s6-rc.d/init-superuser/dependencies.d/init-migrations",
+      "to": "docker/rootfs/etc/s6-overlay/s6-rc.d/init-superuser/dependencies.d/init-migrations"
+    },
+    {
+      "from": "src/docker/rootfs/etc/s6-overlay/s6-rc.d/init-superuser/run",
+      "to": "docker/rootfs/etc/s6-overlay/s6-rc.d/init-superuser/run"
+    },
+    {
+      "from": "src/docker/rootfs/etc/s6-overlay/s6-rc.d/init-superuser/type",
+      "to": "docker/rootfs/etc/s6-overlay/s6-rc.d/init-superuser/type"
+    },
+    {
+      "from": "src/docker/rootfs/etc/s6-overlay/s6-rc.d/init-superuser/up",
+      "to": "docker/rootfs/etc/s6-overlay/s6-rc.d/init-superuser/up"
+    },
+    {
+      "from": "src/docker/rootfs/etc/s6-overlay/s6-rc.d/init-system-checks/dependencies.d/init-superuser",
+      "to": "docker/rootfs/etc/s6-overlay/s6-rc.d/init-system-checks/dependencies.d/init-superuser"
+    },
+    {
+      "from": "src/docker/rootfs/etc/s6-overlay/s6-rc.d/init-system-checks/dependencies.d/init-tesseract-langs",
+      "to": "docker/rootfs/etc/s6-overlay/s6-rc.d/init-system-checks/dependencies.d/init-tesseract-langs"
+    },
+    {
+      "from": "src/docker/rootfs/etc/s6-overlay/s6-rc.d/init-system-checks/run",
+      "to": "docker/rootfs/etc/s6-overlay/s6-rc.d/init-system-checks/run"
+    },
+    {
+      "from": "src/docker/rootfs/etc/s6-overlay/s6-rc.d/init-system-checks/type",
+      "to": "docker/rootfs/etc/s6-overlay/s6-rc.d/init-system-checks/type"
+    },
+    {
+      "from": "src/docker/rootfs/etc/s6-overlay/s6-rc.d/init-system-checks/up",
+      "to": "docker/rootfs/etc/s6-overlay/s6-rc.d/init-system-checks/up"
+    },
+    {
+      "from": "src/docker/rootfs/etc/s6-overlay/s6-rc.d/init-tesseract-langs/dependencies.d/init-env-file",
+      "to": "docker/rootfs/etc/s6-overlay/s6-rc.d/init-tesseract-langs/dependencies.d/init-env-file"
+    },
+    {
+      "from": "src/docker/rootfs/etc/s6-overlay/s6-rc.d/init-tesseract-langs/run",
+      "to": "docker/rootfs/etc/s6-overlay/s6-rc.d/init-tesseract-langs/run"
+    },
+    {
+      "from": "src/docker/rootfs/etc/s6-overlay/s6-rc.d/init-tesseract-langs/type",
+      "to": "docker/rootfs/etc/s6-overlay/s6-rc.d/init-tesseract-langs/type"
+    },
+    {
+      "from": "src/docker/rootfs/etc/s6-overlay/s6-rc.d/init-tesseract-langs/up",
+      "to": "docker/rootfs/etc/s6-overlay/s6-rc.d/init-tesseract-langs/up"
+    },
+    {
+      "from": "src/docker/rootfs/etc/s6-overlay/s6-rc.d/init-wait-for-db/dependencies.d/init-env-file",
+      "to": "docker/rootfs/etc/s6-overlay/s6-rc.d/init-wait-for-db/dependencies.d/init-env-file"
+    },
+    {
+      "from": "src/docker/rootfs/etc/s6-overlay/s6-rc.d/init-wait-for-db/run",
+      "to": "docker/rootfs/etc/s6-overlay/s6-rc.d/init-wait-for-db/run"
+    },
+    {
+      "from": "src/docker/rootfs/etc/s6-overlay/s6-rc.d/init-wait-for-db/type",
+      "to": "docker/rootfs/etc/s6-overlay/s6-rc.d/init-wait-for-db/type"
+    },
+    {
+      "from": "src/docker/rootfs/etc/s6-overlay/s6-rc.d/init-wait-for-db/up",
+      "to": "docker/rootfs/etc/s6-overlay/s6-rc.d/init-wait-for-db/up"
+    },
+    {
+      "from": "src/docker/rootfs/etc/s6-overlay/s6-rc.d/init-wait-for-redis/dependencies.d/init-env-file",
+      "to": "docker/rootfs/etc/s6-overlay/s6-rc.d/init-wait-for-redis/dependencies.d/init-env-file"
+    },
+    {
+      "from": "src/docker/rootfs/etc/s6-overlay/s6-rc.d/init-wait-for-redis/run",
+      "to": "docker/rootfs/etc/s6-overlay/s6-rc.d/init-wait-for-redis/run"
+    },
+    {
+      "from": "src/docker/rootfs/etc/s6-overlay/s6-rc.d/init-wait-for-redis/type",
+      "to": "docker/rootfs/etc/s6-overlay/s6-rc.d/init-wait-for-redis/type"
+    },
+    {
+      "from": "src/docker/rootfs/etc/s6-overlay/s6-rc.d/init-wait-for-redis/up",
+      "to": "docker/rootfs/etc/s6-overlay/s6-rc.d/init-wait-for-redis/up"
+    },
+    {
+      "from": "src/docker/rootfs/etc/s6-overlay/s6-rc.d/svc-consumer/dependencies.d/init-complete",
+      "to": "docker/rootfs/etc/s6-overlay/s6-rc.d/svc-consumer/dependencies.d/init-complete"
+    },
+    {
+      "from": "src/docker/rootfs/etc/s6-overlay/s6-rc.d/svc-consumer/run",
+      "to": "docker/rootfs/etc/s6-overlay/s6-rc.d/svc-consumer/run"
+    },
+    {
+      "from": "src/docker/rootfs/etc/s6-overlay/s6-rc.d/svc-consumer/type",
+      "to": "docker/rootfs/etc/s6-overlay/s6-rc.d/svc-consumer/type"
+    },
+    {
+      "from": "src/docker/rootfs/etc/s6-overlay/s6-rc.d/svc-flower/dependencies.d/init-complete",
+      "to": "docker/rootfs/etc/s6-overlay/s6-rc.d/svc-flower/dependencies.d/init-complete"
+    },
+    {
+      "from": "src/docker/rootfs/etc/s6-overlay/s6-rc.d/svc-flower/dependencies.d/svc-scheduler",
+      "to": "docker/rootfs/etc/s6-overlay/s6-rc.d/svc-flower/dependencies.d/svc-scheduler"
+    },
+    {
+      "from": "src/docker/rootfs/etc/s6-overlay/s6-rc.d/svc-flower/dependencies.d/svc-worker",
+      "to": "docker/rootfs/etc/s6-overlay/s6-rc.d/svc-flower/dependencies.d/svc-worker"
+    },
+    {
+      "from": "src/docker/rootfs/etc/s6-overlay/s6-rc.d/svc-flower/run",
+      "to": "docker/rootfs/etc/s6-overlay/s6-rc.d/svc-flower/run"
+    },
+    {
+      "from": "src/docker/rootfs/etc/s6-overlay/s6-rc.d/svc-flower/type",
+      "to": "docker/rootfs/etc/s6-overlay/s6-rc.d/svc-flower/type"
+    },
+    {
+      "from": "src/docker/rootfs/etc/s6-overlay/s6-rc.d/svc-scheduler/dependencies.d/init-complete",
+      "to": "docker/rootfs/etc/s6-overlay/s6-rc.d/svc-scheduler/dependencies.d/init-complete"
+    },
+    {
+      "from": "src/docker/rootfs/etc/s6-overlay/s6-rc.d/svc-scheduler/dependencies.d/svc-worker",
+      "to": "docker/rootfs/etc/s6-overlay/s6-rc.d/svc-scheduler/dependencies.d/svc-worker"
+    },
+    {
+      "from": "src/docker/rootfs/etc/s6-overlay/s6-rc.d/svc-scheduler/run",
+      "to": "docker/rootfs/etc/s6-overlay/s6-rc.d/svc-scheduler/run"
+    },
+    {
+      "from": "src/docker/rootfs/etc/s6-overlay/s6-rc.d/svc-scheduler/type",
+      "to": "docker/rootfs/etc/s6-overlay/s6-rc.d/svc-scheduler/type"
+    },
+    {
+      "from": "src/docker/rootfs/etc/s6-overlay/s6-rc.d/svc-scheduler/up",
+      "to": "docker/rootfs/etc/s6-overlay/s6-rc.d/svc-scheduler/up"
+    },
+    {
+      "from": "src/docker/rootfs/etc/s6-overlay/s6-rc.d/svc-webserver/dependencies.d/init-complete",
+      "to": "docker/rootfs/etc/s6-overlay/s6-rc.d/svc-webserver/dependencies.d/init-complete"
+    },
+    {
+      "from": "src/docker/rootfs/etc/s6-overlay/s6-rc.d/svc-webserver/dependencies.d/svc-consumer",
+      "to": "docker/rootfs/etc/s6-overlay/s6-rc.d/svc-webserver/dependencies.d/svc-consumer"
+    },
+    {
+      "from": "src/docker/rootfs/etc/s6-overlay/s6-rc.d/svc-webserver/dependencies.d/svc-scheduler",
+      "to": "docker/rootfs/etc/s6-overlay/s6-rc.d/svc-webserver/dependencies.d/svc-scheduler"
+    },
+    {
+      "from": "src/docker/rootfs/etc/s6-overlay/s6-rc.d/svc-webserver/dependencies.d/svc-worker",
+      "to": "docker/rootfs/etc/s6-overlay/s6-rc.d/svc-webserver/dependencies.d/svc-worker"
+    },
+    {
+      "from": "src/docker/rootfs/etc/s6-overlay/s6-rc.d/svc-webserver/run",
+      "to": "docker/rootfs/etc/s6-overlay/s6-rc.d/svc-webserver/run"
+    },
+    {
+      "from": "src/docker/rootfs/etc/s6-overlay/s6-rc.d/svc-webserver/type",
+      "to": "docker/rootfs/etc/s6-overlay/s6-rc.d/svc-webserver/type"
+    },
+    {
+      "from": "src/docker/rootfs/etc/s6-overlay/s6-rc.d/user/contents.d/init-complete",
+      "to": "docker/rootfs/etc/s6-overlay/s6-rc.d/user/contents.d/init-complete"
+    },
+    {
+      "from": "src/docker/rootfs/etc/s6-overlay/s6-rc.d/user/contents.d/svc-consumer",
+      "to": "docker/rootfs/etc/s6-overlay/s6-rc.d/user/contents/svc-consumer"
+    },
+    {
+      "from": "src/docker/rootfs/etc/s6-overlay/s6-rc.d/user/contents.d/svc-flower",
+      "to": "docker/rootfs/etc/s6-overlay/s6-rc.d/user/contents/svc-flower"
+    },
+    {
+      "from": "src/docker/rootfs/etc/s6-overlay/s6-rc.d/user/contents.d/svc-scheduler",
+      "to": "docker/rootfs/etc/s6-overlay/s6-rc.d/user/contents/svc-scheduler"
+    },
+    {
+      "from": "src/docker/rootfs/etc/s6-overlay/s6-rc.d/user/contents.d/svc-webserver",
+      "to": "docker/rootfs/etc/s6-overlay/s6-rc.d/user/contents/svc-webserver"
+    },
+    {
+      "from": "src/docker/rootfs/etc/s6-overlay/s6-rc.d/user/contents.d/svc-worker",
+      "to": "docker/rootfs/etc/s6-overlay/s6-rc.d/user/contents/svc-worker"
+    },
+    {
+      "from": "src/docker/rootfs/usr/local/bin/convert_mariadb_uuid",
+      "to": "docker/rootfs/usr/local/bin/convert_mariadb_uuid"
+    },
+    {
+      "from": "src/docker/rootfs/usr/local/bin/createsuperuser",
+      "to": "docker/rootfs/usr/local/bin/createsuperuser"
+    },
+    {
+      "from": "src/docker/rootfs/usr/local/bin/deduplicate.py",
+      "to": "docker/rootfs/usr/local/bin/deduplicate.py"
+    },
+    {
+      "from": "src/docker/rootfs/usr/local/bin/document_archiver",
+      "to": "docker/rootfs/usr/local/bin/document_archiver"
+    },
+    {
+      "from": "src/docker/rootfs/usr/local/bin/document_create_classifier",
+      "to": "docker/rootfs/usr/local/bin/document_create_classifier"
+    },
+    {
+      "from": "src/docker/rootfs/usr/local/bin/document_exporter",
+      "to": "docker/rootfs/usr/local/bin/document_exporter"
+    },
+    {
+      "from": "src/docker/rootfs/usr/local/bin/document_fuzzy_match",
+      "to": "docker/rootfs/usr/local/bin/document_fuzzy_match"
+    },
+    {
+      "from": "src/docker/rootfs/usr/local/bin/document_importer",
+      "to": "docker/rootfs/usr/local/bin/document_importer"
+    },
+    {
+      "from": "src/docker/rootfs/usr/local/bin/document_index",
+      "to": "docker/rootfs/usr/local/bin/document_index"
+    },
+    {
+      "from": "src/docker/rootfs/usr/local/bin/document_llmindex",
+      "to": "docker/rootfs/usr/local/bin/document_llmindex"
+    },
+    {
+      "from": "src/docker/rootfs/usr/local/bin/document_renamer",
+      "to": "docker/rootfs/usr/local/bin/document_renamer"
+    },
+    {
+      "from": "src/docker/rootfs/usr/local/bin/document_retagger",
+      "to": "docker/rootfs/usr/local/bin/document_retagger"
+    },
+    {
+      "from": "src/docker/rootfs/usr/local/bin/document_sanity_checker",
+      "to": "docker/rootfs/usr/local/bin/document_sanity_checker"
+    },
+    {
+      "from": "src/docker/rootfs/usr/local/bin/document_thumbnails",
+      "to": "docker/rootfs/usr/local/bin/document_thumbnails"
+    },
+    {
+      "from": "src/docker/rootfs/usr/local/bin/mail_fetcher",
+      "to": "docker/rootfs/usr/local/bin/mail_fetcher"
+    },
+    {
+      "from": "src/docker/rootfs/usr/local/bin/manage_superuser",
+      "to": "docker/rootfs/usr/local/bin/manage_superuser"
+    },
+    {
+      "from": "src/docker/rootfs/usr/local/bin/prune_audit_logs",
+      "to": "docker/rootfs/usr/local/bin/prune_audit_logs"
+    },
+    {
+      "from": "src/docker/rootfs/usr/local/bin/wait-for-redis.py",
+      "to": "docker/rootfs/usr/local/bin/wait-for-redis.py"
+    },
+    {
+      "from": "src/Dockerfile",
+      "to": "Dockerfile"
+    },
+    {
+      "from": "src/scripts/paperless-consumer.service",
+      "to": "scripts/paperless-consumer.service"
+    },
+    {
+      "from": "src/scripts/paperless-scheduler.service",
+      "to": "scripts/paperless-scheduler.service"
+    },
+    {
+      "from": "src/scripts/paperless-task-queue.service",
+      "to": "scripts/paperless-task-queue.service"
+    },
+    {
+      "from": "src/scripts/paperless-webserver.service",
+      "to": "scripts/paperless-webserver.service"
+    },
+    {
+      "from": "src/scripts/paperless-webserver.socket",
+      "to": "scripts/paperless-webserver.socket"
+    },
+    {
+      "from": "src/scripts/post-consumption-example.sh",
+      "to": "scripts/post-consumption-example.sh"
+    },
+    {
+      "from": "src/scripts/start_services.sh",
+      "to": "scripts/start_services.sh"
+    },
+    {
+      "from": "src/docker/rootfs/etc/s6-overlay/s6-rc.d/svc-webserver/up",
+      "to": "docker/rootfs/etc/s6-overlay/s6-rc.d/svc-webserver/up"
+    },
+    {
+      "from": "src/docker/rootfs/etc/s6-overlay/s6-rc.d/svc-worker/dependencies.d/init-complete",
+      "to": "docker/rootfs/etc/s6-overlay/s6-rc.d/svc-worker/dependencies.d/init-complete"
+    },
+    {
+      "from": "src/docker/rootfs/etc/s6-overlay/s6-rc.d/svc-worker/run",
+      "to": "docker/rootfs/etc/s6-overlay/s6-rc.d/svc-worker/run"
+    },
+    {
+      "from": "src/docker/rootfs/etc/s6-overlay/s6-rc.d/svc-worker/type",
+      "to": "docker/rootfs/etc/s6-overlay/s6-rc.d/svc-worker/type"
+    },
+    {
+      "from": "src/docker/rootfs/etc/s6-overlay/s6-rc.d/svc-worker/up",
+      "to": "docker/rootfs/etc/s6-overlay/s6-rc.d/svc-worker/up"
+    }
+  ],
+  "env_required": [
+    "COMPOSE_PROJECT_NAME",
+    "USERMAP_UID",
+    "USERMAP_GID",
+    "PAPERLESS_URL",
+    "PAPERLESS_SECRET_KEY",
+    "PAPERLESS_TIME_ZONE",
+    "PAPERLESS_OCR_LANGUAGE",
+    "PAPERLESS_OCR_LANGUAGES",
+    "MARIADB_HOST",
+    "MARIADB_DATABASE",
+    "MARIADB_USER",
+    "MARIADB_PASSWORD",
+    "MARIADB_ROOT_PASSWORD",
+    "POSTGRES_DB",
+    "POSTGRES_USER",
+    "POSTGRES_PASSWORD",
+    "PAPERLESS_REDIS",
+    "PAPERLESS_DBENGINE",
+    "PAPERLESS_DBHOST",
+    "PAPERLESS_DBUSER",
+    "PAPERLESS_DBPASS",
+    "PAPERLESS_DBPORT",
+    "PAPERLESS_TIKA_ENABLED",
+    "PAPERLESS_TIKA_GOTENBERG_ENDPOINT",
+    "PAPERLESS_TIKA_ENDPOINT",
+    "GREENMAIL_OPTS",
+    "USER_IS_NON_ROOT",
+    "PAPERLESS_SRC_DIR",
+    "PAPERLESS_START_TIME_S"
+  ]
+}

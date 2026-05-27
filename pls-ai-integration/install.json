@@ -1,0 +1,79 @@
+{
+  "$schema": "https://capsule-registry.pages.dev/schemas/install.v1.json",
+  "files": [
+    {
+      "from": "src/src/paperless_ai/__init__.py",
+      "to": "src/paperless_ai/__init__.py"
+    },
+    {
+      "from": "src/src/paperless_ai/ai_classifier.py",
+      "to": "src/paperless_ai/ai_classifier.py"
+    },
+    {
+      "from": "src/src/paperless_ai/base_model.py",
+      "to": "src/paperless_ai/base_model.py"
+    },
+    {
+      "from": "src/src/paperless_ai/chat.py",
+      "to": "src/paperless_ai/chat.py"
+    },
+    {
+      "from": "src/src/paperless_ai/client.py",
+      "to": "src/paperless_ai/client.py"
+    },
+    {
+      "from": "src/src/paperless_ai/embedding.py",
+      "to": "src/paperless_ai/embedding.py"
+    },
+    {
+      "from": "src/src/paperless_ai/indexing.py",
+      "to": "src/paperless_ai/indexing.py"
+    },
+    {
+      "from": "src/src/paperless_ai/matching.py",
+      "to": "src/paperless_ai/matching.py"
+    },
+    {
+      "from": "src/src/paperless_ai/tests/__init__.py",
+      "to": "src/paperless_ai/tests/__init__.py"
+    },
+    {
+      "from": "src/src/paperless_ai/tests/conftest.py",
+      "to": "src/paperless_ai/tests/conftest.py"
+    },
+    {
+      "from": "src/src/paperless_ai/tests/test_ai_classifier.py",
+      "to": "src/paperless_ai/tests/test_ai_classifier.py"
+    },
+    {
+      "from": "src/src/paperless_ai/tests/test_ai_indexing.py",
+      "to": "src/paperless_ai/tests/test_ai_indexing.py"
+    },
+    {
+      "from": "src/src/paperless_ai/tests/test_chat.py",
+      "to": "src/paperless_ai/tests/test_chat.py"
+    },
+    {
+      "from": "src/src/paperless_ai/tests/test_client.py",
+      "to": "src/paperless_ai/tests/test_client.py"
+    },
+    {
+      "from": "src/src/paperless_ai/tests/test_embedding.py",
+      "to": "src/paperless_ai/tests/test_embedding.py"
+    },
+    {
+      "from": "src/src/paperless_ai/tests/test_matching.py",
+      "to": "src/paperless/tests/test_matching.py"
+    }
+  ],
+  "env_required": [
+    "PAPERLESS_LLM_BACKEND",
+    "PAPERLESS_LLM_MODEL",
+    "PAPERLESS_LLM_ENDPOINT",
+    "PAPERLESS_LLM_API_KEY",
+    "PAPERLESS_LLM_ALLOW_INTERNAL_ENDPOINTS",
+    "PAPERLESS_LLM_EMBEDDING_BACKEND",
+    "PAPERLESS_LLM_EMBEDDING_MODEL",
+    "PAPERLESS_LLM_INDEX_DIR"
+  ]
+}

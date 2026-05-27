@@ -1,0 +1,198 @@
+apiVersion: capsule.dev/v0.1
+kind: Capsule
+name: pls-deployment-platform
+version: 0.1.0
+type: subsystem
+purpose:
+  summary: 'Defines the Docker-based deployment and runtime environment for the Paperless-ngx
+    application and its services, including init scripts and service configurations.
+
+    '
+  owns:
+  - docker/compose/
+  - docker/install_management_commands.sh
+  - docker/management_script.sh
+  - docker/rootfs/
+  does_not_own:
+  - The core Paperless-ngx application code (ghcr.io/paperless-ngx/paperless-ngx image)
+  - docs/assets (referenced by Nginx volume mount)
+interfaces:
+  provides:
+  - kind: http_api
+    name: Paperless-ngx Web Interface
+    description: Exposes the Paperless-ngx application via HTTP on port 8000 (or 8010
+      for Portainer variant).
+  - kind: http_api
+    name: Gotenberg Document Conversion Service
+    description: Provides a local Gotenberg service for document conversion, typically
+      on port 3000 within the Docker network.
+  - kind: http_api
+    name: Apache Tika Document Parsing Service
+    description: Provides a local Apache Tika service for document parsing, typically
+      on port 9998 within the Docker network.
+  - kind: http_api
+    name: Greenmail IMAP Server
+    description: Provides a local Greenmail IMAP server for testing mail processing,
+      exposed on port 3143 for CI/testing environments.
+  - kind: http_api
+    name: Nginx Test Server
+    description: Provides a local Nginx server for serving static assets during CI/testing,
+      exposed on port 8080.
+  - kind: cli
+    name: document_archiver
+    description: CLI command for archiving documents.
+  - kind: cli
+    name: document_exporter
+    description: CLI command for exporting documents.
+  - kind: cli
+    name: document_importer
+    description: CLI command for importing documents.
+  - kind: cli
+    name: mail_fetcher
+    description: CLI command for fetching mail.
+  - kind: cli
+    name: document_create_classifier
+    description: CLI command for creating document classifiers.
+  - kind: cli
+    name: document_index
+    description: CLI command for managing the document search index.
+  - kind: cli
+    name: document_llmindex
+    description: CLI command for managing the LLM-based document index.
+  - kind: cli
+    name: document_renamer
+    description: CLI command for renaming documents.
+  - kind: cli
+    name: document_retagger
+    description: CLI command for retagging documents.
+  - kind: cli
+    name: document_thumbnails
+    description: CLI command for generating document thumbnails.
+  - kind: cli
+    name: document_sanity_checker
+    description: CLI command for checking document integrity.
+  - kind: cli
+    name: document_fuzzy_match
+    description: CLI command for fuzzy matching documents.
+  - kind: cli
+    name: manage_superuser
+    description: CLI command for managing superusers.
+  - kind: cli
+    name: convert_mariadb_uuid
+    description: CLI command for converting MariaDB UUIDs.
+  - kind: cli
+    name: prune_audit_logs
+    description: CLI command for pruning audit logs.
+  - kind: cli
+    name: createsuperuser
+    description: CLI command for creating a superuser.
+  - kind: env
+    name: COMPOSE_PROJECT_NAME
+    description: Sets the Docker Compose project name.
+  requires:
+  - kind: library
+    name: Redis Broker
+    description: A Redis instance for message brokering and caching.
+  - kind: library
+    name: MariaDB Database
+    description: A MariaDB instance for persistent data storage.
+  - kind: library
+    name: PostgreSQL Database
+    description: A PostgreSQL instance for persistent data storage.
+  - kind: library
+    name: Gotenberg Document Conversion Service
+    description: An external service for converting documents to PDF.
+  - kind: library
+    name: Apache Tika Document Parsing Service
+    description: An external service for extracting text and metadata from documents.
+  - kind: library
+    name: Nginx Web Server
+    description: An Nginx instance used for serving static files in CI/testing.
+  - kind: library
+    name: Greenmail IMAP Server
+    description: A Greenmail instance for simulating an IMAP server in CI/testing.
+  - kind: application
+    name: Paperless-ngx Application Core
+    from_capsule: pls-application-platform
+    description: The core Paperless-ngx application, deployed as the 'webserver' container.
+  - kind: data
+    name: Document Consumption Directory
+    description: A host directory mounted into the container for consuming new documents.
+  - kind: data
+    name: Document Export Directory
+    description: A host directory mounted into the container for exporting documents.
+  - kind: data
+    name: Application Data Volume
+    description: A Docker volume for storing application-specific data (e.g., SQLite
+      database, media files).
+  - kind: data
+    name: Media Files Volume
+    description: A Docker volume for storing media files associated with documents.
+  - kind: data
+    name: Database Data Volume
+    description: A Docker volume for storing database files (MariaDB or PostgreSQL).
+  - kind: data
+    name: Redis Data Volume
+    description: A Docker volume for storing Redis data.
+dependencies:
+  capsules:
+  - name: pls-application-platform
+    version: '>=0.1.0'
+  - name: pls-document-management
+    version: '>=0.1.0'
+  - name: pls-mail-processor
+    version: '>=0.1.0'
+  - name: pls-ai-integration
+    version: '>=0.1.0'
+  - name: pls-i18n
+    version: '>=0.1.0'
+agent:
+  summary_for_ai: 'This capsule defines the Docker-based deployment and runtime environment
+    for the Paperless-ngx application. It orchestrates core services like databases
+    (MariaDB, PostgreSQL, SQLite), Redis, Gotenberg, and Tika, and provides the container
+    for the main application. It includes Docker Compose configurations for various
+    setups, defines CLI management commands, manages volume mounts, and sets up container
+    initialization scripts. It also configures ImageMagick security policies for document
+    processing.
+
+    '
+  avoid:
+  - Do not allow ImageMagick to access external URLs (HTTP/HTTPS delegates) or process
+    PostScript (PS, PS2, PS3, EPS) or XPS file types, as restricted by 'paperless-policy.xml'.
+  - Do not store sensitive information like 'PAPERLESS_SECRET_KEY' or database root
+    passwords directly in 'docker-compose.env' for production without proper secrets
+    management.
+  - 'Do not use ''network_mode: host'' for production deployments unless explicitly
+    required and secured, as seen in ''docker-compose.ci-test.yml''.'
+verification:
+  invariants:
+  - The 'webserver' container must always successfully connect to the configured database
+    ('db') and Redis broker ('broker').
+  - Required volumes ('data', 'media', 'export', 'consume') must be correctly mounted
+    and accessible by the 'webserver' container with appropriate permissions.
+  - ImageMagick policies, as defined in 'paperless-policy.xml', must be applied to
+    enforce resource limits and restrict dangerous operations.
+  - The 'PAPERLESS_SECRET_KEY' must be a unique, strong secret in production deployments
+    to ensure session security.
+  - All necessary environment variables for the chosen deployment configuration (e.g.,
+    database type, Tika/Gotenberg endpoints) must be correctly set and accessible
+    to the respective containers.
+x-reuse:
+  notes: "To reuse this capsule, a consumer will need to: \n- Rename the `COMPOSE_PROJECT_NAME`\
+    \ (default `paperless`) to avoid conflicts. \n- Replace the hardcoded `PAPERLESS_SECRET_KEY=change-me`\
+    \ in `docker-compose.env` with a strong, unique secret. \n- Change default database\
+    \ credentials (e.g., `MARIADB_USER=paperless`, `MARIADB_PASSWORD=paperless`, `POSTGRES_USER=paperless`,\
+    \ `POSTGRES_PASSWORD=paperless`) for production environments. \n- Adjust exposed\
+    \ ports (e.g., `8000:8000`, `8010:8000`, `3143:3143`, `8080:8080`) to avoid host\
+    \ port conflicts. \n- Configure volume mount paths (`./export`, `./consume`) to\
+    \ persistent host paths suitable for their environment. \n- Pin container image\
+    \ versions (e.g., `redis:8`, `mariadb:12`, `postgres:18`, `gotenberg:8.27`, `tika:latest`,\
+    \ `nginx:1.29.5-alpine`, `greenmail/standalone:2.1.8`, `paperless-ngx:latest`)\
+    \ to specific, stable versions for production deployments. \n- Adjust hardcoded\
+    \ internal service endpoints (e.g., `PAPERLESS_REDIS: redis://broker:6379`, `PAPERLESS_TIKA_GOTENBERG_ENDPOINT:\
+    \ http://gotenberg:3000`, `PAPERLESS_TIKA_ENDPOINT: http://tika:9998`) if not\
+    \ using a Docker Compose network or if service names differ. \n- Tune ImageMagick\
+    \ resource limits (`memory`, `map`, `area`, `disk`) in `docker/rootfs/etc/ImageMagick-6/paperless-policy.xml`\
+    \ based on available system resources and expected workload.\n"
+x-reconstruct:
+  install: install.json

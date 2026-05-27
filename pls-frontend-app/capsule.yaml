@@ -1,0 +1,111 @@
+apiVersion: capsule.dev/v0.1
+kind: Capsule
+name: pls-frontend-app
+version: 0.1.0
+type: subsystem
+purpose:
+  summary: 'Provides the complete Angular-based user interface for interacting with
+    the document management system.
+
+    '
+  owns:
+  - src-ui/.editorconfig
+  - src-ui/.gitignore
+  - src-ui/.npmrc
+  - src-ui/__mocks__/pdfjs-dist.ts
+  - src-ui/angular.json
+  - src-ui/e2e/
+  - src-ui/e2e/admin/
+  - src-ui/e2e/admin/requests/api-settings.har
+  - src-ui/e2e/admin/settings.spec.ts
+  - src-ui/e2e/dashboard/
+  - src-ui/e2e/dashboard/dashboard.spec.ts
+  - src-ui/e2e/dashboard/requests/api-dashboard4.har
+  - src-ui/src/
+  - src-ui/src/environments/environment.ts
+  - src-ui/src/environments/environment.prod.ts
+  - src-ui/tsconfig.app.json
+  - src-ui/extra-webpack.config.ts
+  does_not_own:
+  - src-ui/node_modules/
+  - src-ui/dist/
+  - src-ui/tmp/
+  - src-ui/out-tsc/
+  - src-ui/bazel-out/
+  - src-ui/.angular/cache/
+  - src-ui/.sass-cache/
+  - src-ui/cypress/videos/**/*
+  - src-ui/cypress/screenshots/**/*
+  - src-ui/test-results/
+  - src-ui/playwright-report/
+  - src-ui/playwright/.cache/
+  - ../src/documents/static/frontend/
+interfaces:
+  provides:
+  - kind: http_api
+    name: Web User Interface
+    description: The complete Angular-based user interface for interacting with the
+      document management system, accessible via HTTP.
+  - kind: library
+    name: Internationalization Support
+    description: Provides a UI capable of displaying content in multiple languages,
+      relying on message catalogs.
+  - kind: cli
+    name: Playwright E2E Tests
+    description: End-to-end tests for the frontend application, runnable via Playwright
+      CLI.
+  requires:
+  - kind: http_api
+    name: Paperless-ngx API v3
+    from_capsule: pls-application-platform
+    description: 'Consumes various API endpoints (e.g., /api/ui_settings/, /api/saved_views/)
+      for data and configuration, identified by ''Accept: application/json; version=3''
+      header.'
+  - kind: library
+    name: Internationalization Message Catalogs
+    from_capsule: pls-i18n
+    description: Requires XLIFF message files (e.g., src/locale/messages.ar_AR.xlf)
+      for all supported languages to provide a localized user experience.
+dependencies:
+  capsules:
+  - name: pls-application-platform
+    version: '>=0.1.0'
+  - name: pls-i18n
+    version: '>=0.1.0'
+agent:
+  summary_for_ai: 'This capsule is the Angular-based frontend application for Paperless-ngx.
+    It provides the entire user interface, handles client-side routing, and interacts
+    with the backend API. It uses SCSS for styling, supports internationalization,
+    and includes Playwright for end-to-end testing. The application builds into static
+    assets that are typically served by the ''pls-application-platform'' backend.
+
+    '
+  avoid:
+  - Directly modifying backend code or database schemas in 'pls-application-platform'.
+  - Modifying internationalization message files (e.g., src/locale/*.xlf) directly,
+    as these should be managed by the 'pls-i18n' capsule.
+  - Hardcoding API URLs; these should be configurable via environment-specific files
+    or build-time variables.
+verification:
+  invariants:
+  - The Angular application must successfully build into static assets without errors.
+  - The application must be able to communicate with the 'pls-application-platform'
+    API using the configured base URL.
+  - All custom Angular components must adhere to the 'pngx-' prefix.
+  - All required internationalization message keys must be present and correctly mapped
+    to the 'pls-i18n' library.
+x-reuse:
+  notes: 'The production ''outputPath'' (e.g., ''../src/documents/static/frontend/'')
+    is hardcoded and assumes a specific relative path to the ''pls-application-platform''
+    backend''s static file serving directory. The API base URL, currently inferred
+    as ''http://localhost:8000'' from E2E HAR files, is configured via ''src/environments/environment.ts''
+    and its production replacement, and would need to be updated for different deployment
+    environments. The Angular component prefix ''pngx-'' is specific to Paperless-ngx.
+    The ''i18n.locales'' paths (e.g., ''src/locale/messages.<lang>.xlf'') are specific
+    to the ''pls-i18n'' integration. CORS configuration (e.g., ''Access-Control-Allow-Origin:
+    http://localhost:4200'') would need adjustment if the frontend is hosted on a
+    different domain or port.
+
+    '
+x-reconstruct:
+  install: install.json

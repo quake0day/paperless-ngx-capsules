@@ -1,0 +1,38 @@
+{
+  "$schema": "https://capsule-registry.pages.dev/schemas/install.v1.json",
+  "files": [
+    {
+      "from": "src/.devcontainer/devcontainer.json",
+      "to": ".devcontainer/devcontainer.json"
+    },
+    {
+      "from": "src/.devcontainer/docker-compose.devcontainer.sqlite-tika.yml",
+      "to": ".devcontainer/docker-compose.devcontainer.sqlite-tika.yml"
+    },
+    {
+      "from": "src/.devcontainer/Dockerfile",
+      "to": ".devcontainer/Dockerfile"
+    },
+    {
+      "from": "src/.devcontainer/README.md",
+      "to": ".devcontainer/README.md"
+    },
+    {
+      "from": "src/.devcontainer/vscode/launch.json",
+      "to": ".devcontainer/vscode/launch.json"
+    },
+    {
+      "from": "src/.devcontainer/vscode/settings.json",
+      "to": ".devcontainer/vscode/settings.json"
+    },
+    {
+      "from": "src/.devcontainer/vscode/tasks.json",
+      "to": ".devcontainer/vscode/tasks.json"
+    }
+  ],
+  "env_required": [
+    "BUILDPLATFORM",
+    "TARGETARCH",
+    "JBIG2ENC_VERSION"
+  ]
+}
